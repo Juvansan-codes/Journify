@@ -24,19 +24,19 @@ export function Button({
   rel,
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-400 cursor-pointer select-none relative overflow-hidden group';
+    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-300 cursor-pointer select-none relative overflow-hidden group';
 
   const variants: Record<string, string> = {
     primary:
-      'bg-indigo-600 text-white hover:bg-indigo-500 shadow-[0_4px_24px_rgba(99,102,241,0.3)] hover:shadow-[0_6px_30px_rgba(99,102,241,0.5)] border border-indigo-500/30',
+      'bg-blue-600 text-white hover:bg-blue-700 shadow-[0_4px_16px_rgba(37,99,235,0.25)] hover:shadow-[0_6px_22px_rgba(37,99,235,0.35)] border border-blue-500/20',
     secondary:
-      'bg-slate-800/80 text-slate-100 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 shadow-md',
+      'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200/80 shadow-sm',
     emerald:
-      'bg-emerald-600 text-white hover:bg-emerald-500 shadow-[0_4px_24px_rgba(16,185,129,0.3)] hover:shadow-[0_6px_30px_rgba(16,185,129,0.5)] border border-emerald-500/30',
+      'bg-emerald-600 text-white hover:bg-emerald-700 shadow-[0_4px_16px_rgba(16,185,129,0.25)] hover:shadow-[0_6px_22px_rgba(16,185,129,0.35)] border border-emerald-500/20',
     outline:
-      'border border-white/15 text-slate-200 hover:border-indigo-400 hover:text-indigo-300 bg-slate-900/40 backdrop-blur-md',
-    ghost: 'text-slate-400 hover:text-white bg-transparent hover:bg-white/5',
-    glow: 'bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 text-white shadow-[0_0_35px_rgba(99,102,241,0.4)] hover:shadow-[0_0_50px_rgba(99,102,241,0.7)] border border-indigo-400/30',
+      'border border-slate-300 text-slate-700 hover:border-blue-600 hover:text-blue-600 bg-white/80 backdrop-blur-md shadow-sm',
+    ghost: 'text-slate-600 hover:text-slate-900 bg-transparent hover:bg-slate-100',
+    glow: 'bg-gradient-to-r from-blue-600 via-cyan-600 to-emerald-600 text-white shadow-[0_4px_20px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_30px_rgba(37,99,235,0.45)] border border-blue-400/30',
   };
 
   const sizes: Record<string, string> = {

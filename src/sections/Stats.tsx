@@ -10,12 +10,12 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="py-20 bg-slate-950 border-y border-white/10 relative overflow-hidden">
+    <section className="py-20 bg-white border-y border-slate-200 relative overflow-hidden">
       <div className="container-wide">
         <Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6">
             {stats.map((stat) => (
-              <div key={stat.label} className="glass-card rounded-2xl p-6 border border-white/5 text-center">
+              <div key={stat.label} className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center shadow-xs">
                 <StatCounter
                   value={stat.value}
                   suffix={stat.suffix}

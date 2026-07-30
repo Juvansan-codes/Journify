@@ -15,18 +15,19 @@ const features = [
 
 export function AIMatch() {
   return (
-    <section id="ai-match" className="relative py-28 md:py-36 bg-slate-950 text-white overflow-hidden">
+    <section id="ai-match" className="relative py-28 md:py-36 bg-slate-900 text-white overflow-hidden">
       {/* Background Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-indigo-600/15 blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-blue-600/15 blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
 
       <div className="container-wide relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Text Description */}
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
-                <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-                <span className="label-mono text-indigo-400 text-xs">SMART RECRUITMENT ENGINE</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
+                <Cpu className="w-3.5 h-3.5 text-blue-400" />
+                <span className="label-mono text-blue-400 text-xs">SMART RECRUITMENT ENGINE</span>
               </div>
             </Reveal>
 
@@ -52,7 +53,7 @@ export function AIMatch() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 + i * 0.05, duration: 0.4 }}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-slate-900/80 text-xs font-medium text-slate-200 hover:border-indigo-500/40 hover:text-white transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 bg-slate-800/80 text-xs font-medium text-slate-200 hover:border-blue-500/40 hover:text-white transition-all shadow-sm"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                     {f}
@@ -72,11 +73,11 @@ export function AIMatch() {
           {/* Right Floating AI Visual Dashboard */}
           <div className="lg:col-span-6 relative mt-8 lg:mt-0">
             <FloatingCard intensity={5} delay={0.4}>
-              <div className="glass-card rounded-3xl p-7 border border-white/10 shadow-2xl relative overflow-hidden">
+              <div className="bg-slate-950 rounded-3xl p-7 border border-slate-800 shadow-2xl relative overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
                       <Target className="w-5 h-5" />
                     </div>
                     <div>
@@ -91,16 +92,16 @@ export function AIMatch() {
                 </div>
 
                 {/* Score Box */}
-                <div className="bg-slate-900/90 rounded-2xl p-6 border border-white/5 mb-5">
+                <div className="bg-slate-900/90 rounded-2xl p-6 border border-slate-800 mb-5">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Compatibility Score</span>
                     <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md">Top 5% Match</span>
                   </div>
                   
                   {/* Score Bar */}
-                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+                  <div className="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden mb-3">
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400"
+                      className="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400"
                       initial={{ width: 0 }}
                       whileInView={{ width: '96%' }}
                       viewport={{ once: true }}
@@ -128,11 +129,11 @@ export function AIMatch() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 1.0 + i * 0.08, duration: 0.4 }}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5"
+                      className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                       <span className="text-xs font-medium text-slate-200 flex-1">{skill.name}</span>
-                      <span className="text-[11px] font-mono text-indigo-300 font-semibold">{skill.score}</span>
+                      <span className="text-[11px] font-mono text-blue-400 font-semibold">{skill.score}</span>
                     </motion.div>
                   ))}
                 </div>

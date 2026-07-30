@@ -32,17 +32,17 @@ const faqs = [
 
 export function Projects() {
   return (
-    <section id="faq" className="py-28 md:py-36 bg-slate-950 relative overflow-hidden">
+    <section id="faq" className="py-28 md:py-36 bg-slate-50 relative overflow-hidden">
       <div className="container-wide relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
-                <HelpCircle className="w-3.5 h-3.5 text-indigo-400" />
-                <span className="label-mono text-indigo-400 text-xs">FREQUENTLY ASKED QUESTIONS</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 mb-6 shadow-xs">
+                <HelpCircle className="w-3.5 h-3.5 text-blue-600" />
+                <span className="label-mono text-blue-700 text-xs">FREQUENTLY ASKED QUESTIONS</span>
               </div>
             </Reveal>
-            <div className="heading-xl text-white">
+            <div className="heading-xl text-slate-900">
               <TextReveal text="Have Questions?" delay={0.1} />
               <br />
               <span className="gradient-text">
@@ -56,7 +56,7 @@ export function Projects() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold hover:bg-emerald-500 transition-colors shadow-md border border-emerald-400/30"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-sm border border-emerald-500/20"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask Us on WhatsApp</span>
@@ -75,18 +75,18 @@ export function Projects() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.06, duration: 0.5 }}
             >
-              <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-indigo-500/40 transition-all duration-400 h-full flex flex-col justify-between group">
+              <div className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col justify-between group">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="w-7 h-7 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-xs font-mono font-bold text-indigo-400">
+                    <span className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-xs font-mono font-bold text-blue-700">
                       0{i + 1}
                     </span>
-                    <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                       {faq.question}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-slate-400 leading-relaxed pl-10">
+                  <p className="text-xs text-slate-600 leading-relaxed pl-10">
                     {faq.answer}
                   </p>
                 </div>

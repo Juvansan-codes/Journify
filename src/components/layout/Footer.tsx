@@ -18,7 +18,7 @@ const serviceLinks = [
 ];
 
 const contactItems = [
-  { icon: <Mail className="w-4 h-4 text-indigo-400" />, label: 'journifyorg@gmail.com', href: 'mailto:journifyorg@gmail.com' },
+  { icon: <Mail className="w-4 h-4 text-blue-400" />, label: 'journifyorg@gmail.com', href: 'mailto:journifyorg@gmail.com' },
   { icon: <MapPin className="w-4 h-4 text-cyan-400" />, label: 'Bengaluru, India', href: '#' },
   { icon: <Phone className="w-4 h-4 text-emerald-400" />, label: '+91 79042 03916', href: 'tel:+917904203916' },
 ];
@@ -27,13 +27,13 @@ const socials = ['LinkedIn', 'Twitter', 'Instagram'];
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 relative overflow-hidden">
       <div className="container-wide py-20 relative z-10">
         {/* Top Giant Brand Wordmark */}
         <Reveal delay={0}>
-          <div className="mb-16 border-b border-white/5 pb-10">
+          <div className="mb-16 border-b border-slate-800/80 pb-10">
             <h2 className="text-[clamp(2.5rem,10vw,8.5rem)] font-extrabold text-white/[0.04] leading-none tracking-tight select-none">
-              JOURNIFY<span className="text-indigo-500/20">.</span>
+              JOURNIFY<span className="text-blue-500/20">.</span>
             </h2>
           </div>
         </Reveal>
@@ -46,9 +46,9 @@ export function Footer() {
               <img
                 src="/images/logo.jpeg"
                 alt="Journify"
-                className="h-8 w-auto rounded-lg object-contain border border-white/10"
+                className="h-8 w-auto rounded-lg object-contain border border-slate-700"
               />
-              <span className="text-base font-extrabold text-white">Journify<span className="text-indigo-400">.</span></span>
+              <span className="text-base font-extrabold text-white">Journify<span className="text-blue-500">.</span></span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed mb-6 max-w-xs">
               India's trusted academic project implementation and IT fresher job matching platform.
@@ -57,7 +57,7 @@ export function Footer() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold hover:bg-emerald-500 transition-colors shadow-md border border-emerald-400/30"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-md border border-emerald-500/30"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Us Now</span>
@@ -121,7 +121,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Journify Technologies. All rights reserved.</p>
           <div className="flex items-center gap-6">
             {socials.map((s) => (

@@ -52,17 +52,17 @@ export function Testimonials() {
   const isInView = useInView(containerRef, { once: true });
 
   return (
-    <section className="py-28 md:py-36 bg-slate-900/60 relative overflow-hidden">
+    <section className="py-28 md:py-36 bg-slate-100/70 relative overflow-hidden">
       <div className="container-wide mb-16">
         <Reveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="label-mono text-emerald-400 text-xs">STUDENT REVIEWS</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 mb-6 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="label-mono text-emerald-700 text-xs">STUDENT REVIEWS</span>
           </div>
         </Reveal>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="heading-xl text-white max-w-2xl">
+          <div className="heading-xl text-slate-900 max-w-2xl">
             <TextReveal text="What Students Say" delay={0.1} />
             <br />
             <span className="gradient-text">
@@ -75,7 +75,7 @@ export function Testimonials() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold hover:bg-emerald-500 transition-colors shadow-md border border-emerald-400/30"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-sm border border-emerald-500/20"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Join 500+ Happy Students</span>
@@ -86,8 +86,8 @@ export function Testimonials() {
 
       {/* Marquee Container */}
       <div ref={containerRef} className="relative w-full">
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-slate-100 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-slate-100 to-transparent z-10 pointer-events-none" />
 
         <motion.div
           className="flex gap-6 px-10"
@@ -97,7 +97,7 @@ export function Testimonials() {
           {[...testimonials, ...testimonials].map((t, i) => (
             <div
               key={`${t.name}-${i}`}
-              className="glass-card rounded-3xl p-7 w-[340px] sm:w-[420px] flex-shrink-0 border border-white/10 flex flex-col justify-between"
+              className="bg-white rounded-3xl p-7 w-[340px] sm:w-[420px] flex-shrink-0 border border-slate-200 shadow-sm flex flex-col justify-between"
             >
               <div>
                 {/* Rating & Quote Icon */}
@@ -107,22 +107,22 @@ export function Testimonials() {
                       <Star key={idx} className="w-4 h-4 fill-amber-400" />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-indigo-400/30" />
+                  <Quote className="w-6 h-6 text-blue-500/20" />
                 </div>
 
-                <p className="text-xs text-slate-300 leading-relaxed mb-6 italic">
+                <p className="text-xs text-slate-600 leading-relaxed mb-6 italic">
                   "{t.quote}"
                 </p>
               </div>
 
               {/* Author Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-md">
+              <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white text-xs font-bold shadow-xs">
                   {t.initials}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-white">{t.name}</p>
-                  <p className="text-[11px] text-slate-400">{t.role} • {t.company}</p>
+                  <p className="text-sm font-bold text-slate-900">{t.name}</p>
+                  <p className="text-[11px] text-slate-500">{t.role} • {t.company}</p>
                 </div>
               </div>
             </div>
