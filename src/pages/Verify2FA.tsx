@@ -11,8 +11,8 @@ export function Verify2FA() {
   const [isVerifying, setIsVerifying] = useState(false);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const navigate = useNavigate();
-  const location = useLocation();
-  const email = location.state?.email || 'demo@example.com';
+  // using useLocation for potential future use or reading route state
+  useLocation();
 
   useEffect(() => {
     // Focus first input on mount
@@ -108,7 +108,7 @@ export function Verify2FA() {
           {otp.map((digit, index) => (
             <input
               key={index}
-              ref={(el) => (inputRefs.current[index] = el)}
+              ref={(el) => { inputRefs.current[index] = el; }}
               type="text"
               maxLength={1}
               value={digit}

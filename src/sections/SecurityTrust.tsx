@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Shield, Lock, FileKey2, ServerCrash } from 'lucide-react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal } from '../components/animations/Reveal';
@@ -48,7 +47,7 @@ export function SecurityTrust() {
       <div className="container-narrow relative z-10">
         <SectionHeading
           title="Bank-Grade Security."
-          subtitle="CYBERSECURITY FIRST"
+          label="CYBERSECURITY FIRST"
           align="center"
         />
 
