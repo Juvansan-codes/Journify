@@ -29,13 +29,13 @@ export function AIMatch() {
 
             <div className="mb-8">
               <h2 className="heading-display text-white">
-                <TextReveal text="AI Match" delay={0.1} />
+                <TextReveal text="AI Job Match" delay={0.1} />
               </h2>
             </div>
 
             <Reveal delay={0.3}>
               <p className="text-xl text-white/40 leading-relaxed mb-10 max-w-[480px]">
-                Find the perfect career using artificial intelligence. Our platform analyzes your skills, 
+                Find the perfect IT fresher job using artificial intelligence. Our platform analyzes your skills,
                 experience, and aspirations to match you with opportunities that truly fit.
               </p>
             </Reveal>
@@ -59,7 +59,7 @@ export function AIMatch() {
             </Reveal>
 
             <Reveal delay={0.6}>
-              <Button variant="glow" size="lg" href="#contact">
+              <Button variant="glow" size="lg" href="https://journify.tech/match">
                 Try AI Match
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -76,7 +76,7 @@ export function AIMatch() {
                     <Sparkles className="w-5 h-5 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">AI Match Engine</p>
+                    <p className="text-sm font-semibold text-white">AI Job Match Engine</p>
                     <p className="text-[11px] text-white/30">Candidate Analysis v3.2</p>
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export function AIMatch() {
 
                 {/* Skills */}
                 <div className="space-y-2">
-                  {['React & TypeScript', 'System Design', 'Machine Learning', 'Cloud Architecture'].map(
+                  {['Python & Django', 'React & JavaScript', 'Data Analysis', 'SQL & Databases'].map(
                     (skill, i) => (
                       <motion.div
                         key={skill}

@@ -4,12 +4,10 @@ import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 
 const steps = [
-  { num: '01', title: 'Discover', desc: 'Deep-dive into your goals, users, and market landscape.' },
-  { num: '02', title: 'Research', desc: 'Validate assumptions with data, benchmarks, and user insights.' },
-  { num: '03', title: 'Design', desc: 'Craft intuitive interfaces and scalable system architecture.' },
-  { num: '04', title: 'Develop', desc: 'Engineer robust solutions with clean, maintainable code.' },
-  { num: '05', title: 'Deploy', desc: 'Seamless launch with CI/CD pipelines and zero downtime.' },
-  { num: '06', title: 'Grow', desc: 'Optimize performance and expand as your business scales.' },
+  { num: '01', title: 'Choose Service', desc: 'Browse our packages and pick the one that fits your need.' },
+  { num: '02', title: 'Discuss on WhatsApp', desc: 'We contact you within 2 hours to understand your exact requirements.' },
+  { num: '03', title: 'We Deliver', desc: 'Our experts deliver everything — code, paper, PPT — on time.' },
+  { num: '04', title: 'Full Support', desc: 'We stay through viva, revisions and resubmissions.' },
 ];
 
 export function Process() {
@@ -25,13 +23,16 @@ export function Process() {
     <section className="py-32 md:py-44 bg-surface overflow-hidden">
       <div className="container-wide mb-16 md:mb-24">
         <Reveal>
-          <span className="label-mono mb-6 block">Our Process</span>
+          <span className="label-mono mb-6 block">Simple Process</span>
         </Reveal>
         <div className="heading-xl text-ink max-w-3xl">
-          <TextReveal text="From concept to" delay={0.1} />
-          <br />
-          <TextReveal text="scale in six steps." delay={0.25} />
+          <TextReveal text="How it works." delay={0.1} />
         </div>
+        <Reveal delay={0.3}>
+          <p className="body-lg max-w-[460px] mt-6">
+            4 simple steps — no registration required, no advance payment.
+          </p>
+        </Reveal>
       </div>
 
       <div ref={containerRef} className="container-wide">
@@ -44,7 +45,7 @@ export function Process() {
         </div>
 
         {/* Steps grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
           {steps.map((step, i) => (
             <motion.div
               key={step.num}

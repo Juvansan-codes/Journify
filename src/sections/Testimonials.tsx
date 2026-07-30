@@ -2,43 +2,43 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Reveal } from '../components/animations/Reveal';
 import { TextReveal } from '../components/animations/TextReveal';
-import { Quote } from 'lucide-react';
+import { Quote, MessageCircle } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: 'Journify transformed our entire digital infrastructure. Their AI solutions reduced processing time by 70% and the team was exceptionally professional throughout.',
-    name: 'Sarah Chen',
-    role: 'CTO',
-    company: 'TechVenture Inc.',
-    initials: 'SC',
+    quote: 'Got my final year project done perfectly. Team helped me through viva too!',
+    name: 'Arun K.',
+    role: 'B.E CSE',
+    company: 'Anna University',
+    initials: 'AK',
   },
   {
-    quote: "The quality of work exceeded every expectation. They didn't just build software — they understood our business and delivered a product users genuinely love.",
-    name: 'Marcus Williams',
-    role: 'CEO',
-    company: 'DataFlow Labs',
-    initials: 'MW',
+    quote: 'Paper accepted in IEEE conference. Excellent writing quality!',
+    name: 'Priya S.',
+    role: 'M.Tech IT',
+    company: 'VIT Vellore',
+    initials: 'PS',
   },
   {
-    quote: 'Working with Journify was like having an elite engineering team on demand. They shipped faster than our internal team while maintaining exceptional code quality.',
-    name: 'Elena Rodriguez',
-    role: 'VP Engineering',
-    company: 'ScaleUp AI',
-    initials: 'ER',
+    quote: 'Plagiarism went from 35% to 4%. Very professional and fast!',
+    name: 'Rahul M.',
+    role: 'B.Tech ECE',
+    company: 'SRM Chennai',
+    initials: 'RM',
   },
   {
-    quote: 'Their AI Match platform completely transformed our hiring. We reduced time-to-hire by 40% while finding significantly better-qualified candidates.',
-    name: 'David Park',
-    role: 'Head of HR',
-    company: 'GrowthMetrics',
-    initials: 'DP',
+    quote: 'Scopus journal paper published! Amazing quality at affordable price.',
+    name: 'Deepa R.',
+    role: 'M.E CSE',
+    company: 'PSG Tech',
+    initials: 'DR',
   },
   {
-    quote: "From concept to production in 8 weeks. Journify's process is incredibly efficient without compromising on quality or attention to detail.",
-    name: 'Amanda Foster',
-    role: 'Product Director',
-    company: 'NovaTech',
-    initials: 'AF',
+    quote: 'Complete source code with documentation delivered on time. Very supportive team during the entire process.',
+    name: 'Karthik V.',
+    role: 'B.E IT',
+    company: 'Sathyabama',
+    initials: 'KV',
   },
 ];
 
@@ -50,13 +50,29 @@ export function Testimonials() {
     <section className="py-32 md:py-44 bg-cream overflow-hidden">
       <div className="container-wide mb-16 md:mb-20">
         <Reveal>
-          <span className="label-mono mb-6 block">Testimonials</span>
+          <span className="label-mono mb-6 block">Student Reviews</span>
         </Reveal>
         <div className="heading-xl text-ink max-w-2xl">
-          <TextReveal text="What our" delay={0.1} />
+          <TextReveal text="What students say" delay={0.1} />
           <br />
-          <TextReveal text="clients say." delay={0.2} />
+          <TextReveal text="after delivery." delay={0.2} />
         </div>
+        <Reveal delay={0.3}>
+          <p className="body-lg max-w-[460px] mt-6">
+            Real feedback from real students across final year projects, papers and plagiarism support.
+          </p>
+        </Reveal>
+        <Reveal delay={0.4}>
+          <a
+            href="https://wa.me/917904203916"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-6 text-sm font-medium text-green-400 hover:text-green-300 transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Join 500+ Students
+          </a>
+        </Reveal>
       </div>
 
       <div ref={containerRef} className="relative">

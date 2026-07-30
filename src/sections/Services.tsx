@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 
 const services = [
-  { label: 'AI Engineering', desc: 'Custom ML models, NLP pipelines, and intelligent automation.' },
-  { label: 'Web Platforms', desc: 'High-performance applications built for scale and speed.' },
-  { label: 'Mobile Apps', desc: 'Native and cross-platform experiences users love.' },
-  { label: 'Cloud Infrastructure', desc: 'Resilient architecture on AWS, GCP, and Azure.' },
-  { label: 'Enterprise Software', desc: 'Mission-critical systems with security and compliance.' },
-  { label: 'DevOps & SRE', desc: 'CI/CD, observability, and infrastructure as code.' },
+  { label: 'Project Implementation', desc: 'Final year & mini projects with complete source code, documentation and viva support.' },
+  { label: 'Conference Papers', desc: 'IEEE & Springer formatted papers written by PhD scholars. Plagiarism-free guaranteed.' },
+  { label: 'Journal Papers', desc: 'Scopus & SCI indexed journal papers with strong methodology and results.' },
+  { label: 'PPT Presentation', desc: 'Professional slides with charts, diagrams, speaker notes and editable PPTX.' },
+  { label: 'Plagiarism Removal', desc: 'Turnitin-safe content with AI humanizing and plagiarism report included.' },
 ];
 
 export function Services() {
@@ -20,16 +19,20 @@ export function Services() {
           {/* Left — sticky heading */}
           <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
             <Reveal>
-              <span className="label-mono mb-6 block">Services</span>
+              <span className="label-mono mb-6 block">What We Do</span>
             </Reveal>
             <div className="heading-xl text-ink mb-8">
-              <TextReveal text="Real Solutions." delay={0.1} />
+              <TextReveal text="Everything You" delay={0.1} />
               <br />
-              <TextReveal text="Real Outcomes." delay={0.25} />
+              <TextReveal text="Need for" delay={0.2} />
+              <br />
+              <span className="gradient-text">
+                <TextReveal text="Academic Success." delay={0.35} />
+              </span>
             </div>
             <Reveal delay={0.4}>
               <p className="body-lg max-w-[400px]">
-                We partner with ambitious organizations to design, build, and scale digital products that create lasting value.
+                From project implementation to research papers — we handle it all so you can focus on learning.
               </p>
             </Reveal>
           </div>
@@ -40,7 +43,9 @@ export function Services() {
               {services.map((service, i) => (
                 <motion.a
                   key={service.label}
-                  href="#contact"
+                  href="https://wa.me/917904203916"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
@@ -69,6 +74,22 @@ export function Services() {
                 </motion.a>
               ))}
             </div>
+
+            {/* WhatsApp CTA */}
+            <Reveal delay={0.5}>
+              <div className="mt-10 flex items-center gap-3">
+                <a
+                  href="https://wa.me/917904203916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-green-400 hover:text-green-300 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Chat on WhatsApp for pricing
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

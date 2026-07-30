@@ -1,36 +1,36 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin, Briefcase } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 
 const jobs = [
   {
-    title: 'Frontend Engineer',
+    title: 'Software Developer',
+    dept: 'Engineering',
+    location: 'Remote / India',
+    level: 'Fresher',
+    desc: 'Build full-stack applications using modern web technologies. Great opportunity for fresh graduates.',
+  },
+  {
+    title: 'Data Analyst',
+    dept: 'Data Science',
+    location: 'Bengaluru',
+    level: 'Fresher',
+    desc: 'Analyze datasets, build dashboards and derive insights using Python, SQL and BI tools.',
+  },
+  {
+    title: 'Python Developer',
     dept: 'Engineering',
     location: 'Remote',
-    level: 'Senior',
-    desc: 'Build world-class interfaces with React, TypeScript, and cutting-edge animation libraries.',
+    level: 'Fresher–Junior',
+    desc: 'Develop backend services and automation scripts using Python, FastAPI and Django.',
   },
   {
-    title: 'Backend Engineer',
-    dept: 'Engineering',
-    location: 'San Francisco',
-    level: 'Senior',
-    desc: 'Design scalable APIs and distributed systems that power millions of requests.',
-  },
-  {
-    title: 'AI / ML Engineer',
-    dept: 'AI Research',
-    location: 'Remote',
-    level: 'Mid–Senior',
-    desc: 'Develop production ML pipelines, fine-tune LLMs, and build intelligent automation.',
-  },
-  {
-    title: 'Product Designer',
+    title: 'UI/UX Designer',
     dept: 'Design',
-    location: 'New York',
-    level: 'Senior',
-    desc: 'Craft elegant experiences that balance beauty, usability, and business impact.',
+    location: 'Chennai',
+    level: 'Fresher',
+    desc: 'Design intuitive interfaces and user experiences for web and mobile applications.',
   },
 ];
 
@@ -40,13 +40,18 @@ export function Jobs() {
       <div className="container-wide">
         <div className="max-w-3xl mb-20">
           <Reveal>
-            <span className="label-mono mb-6 block">Careers</span>
+            <span className="label-mono mb-6 block">IT Fresher Jobs</span>
           </Reveal>
           <div className="heading-xl text-ink">
-            <TextReveal text="Join the team" delay={0.1} />
+            <TextReveal text="Find your first" delay={0.1} />
             <br />
-            <TextReveal text="building the future." delay={0.25} />
+            <TextReveal text="tech job in India." delay={0.25} />
           </div>
+          <Reveal delay={0.4}>
+            <p className="body-lg max-w-[460px] mt-6">
+              Real-time job listings from top tech companies. Browse, filter and apply directly.
+            </p>
+          </Reveal>
         </div>
 
         <div className="grid md:grid-cols-2 gap-5">
@@ -86,7 +91,7 @@ export function Jobs() {
                   {job.title}
                 </h3>
 
-                {/* Description — revealed on hover */}
+                {/* Description */}
                 <p className="text-sm text-muted leading-relaxed mb-6 flex-1">
                   {job.desc}
                 </p>

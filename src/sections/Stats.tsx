@@ -2,10 +2,10 @@ import { Reveal } from '../components/animations/Reveal';
 import { StatCounter } from '../components/ui/StatCounter';
 
 const stats = [
-  { value: 100, suffix: '+', label: 'Projects Delivered' },
-  { value: 50, suffix: '+', label: 'Global Clients' },
-  { value: 99, suffix: '%', label: 'Satisfaction Rate' },
-  { value: 24, suffix: '/7', label: 'Support Available' },
+  { value: 500, suffix: '+', label: 'Projects Delivered' },
+  { value: 200, suffix: '+', label: 'Papers Published' },
+  { value: 98, suffix: '%', label: 'Satisfaction Rate' },
+  { value: 2, suffix: ' hrs', label: 'Response Time' },
 ];
 
 export function Stats() {

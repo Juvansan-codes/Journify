@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 
 const links = [
@@ -8,7 +8,6 @@ const links = [
   { label: 'Services', href: '#services' },
   { label: 'Jobs', href: '#jobs' },
   { label: 'AI Match', href: '#ai-match' },
-  { label: 'Projects', href: '#projects' },
 ];
 
 export function Navbar() {
@@ -39,11 +38,11 @@ export function Navbar() {
             <a href="#home" className="flex items-center gap-3 group">
               <img
                 src="/images/logo.jpeg"
-                alt="Journify Technologies"
+                alt="Journify"
                 className="h-9 w-auto rounded-lg object-contain transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="text-[15px] font-semibold text-ink tracking-tight hidden sm:inline-flex items-center gap-1">
-                Journify <span className="text-muted font-normal">Technologies</span>
+              <span className="text-[15px] font-semibold text-ink tracking-tight hidden sm:inline">
+                Journify.
               </span>
             </a>
 
@@ -62,12 +61,15 @@ export function Navbar() {
             </div>
 
             {/* Right */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <a
-                href="#contact"
-                className="hidden md:inline-flex items-center px-6 py-2.5 text-[13px] font-medium rounded-full bg-ink text-cream hover:bg-accent transition-colors duration-500"
+                href="https://wa.me/917904203916"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-2 px-6 py-2.5 text-[13px] font-medium rounded-full bg-green-600 text-white hover:bg-green-500 transition-colors duration-500"
               >
-                Contact
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp Us
               </a>
 
               <button
@@ -106,14 +108,17 @@ export function Navbar() {
               </motion.a>
             ))}
             <motion.a
-              href="#contact"
+              href="https://wa.me/917904203916"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="mt-10 px-10 py-4 rounded-full bg-ink text-cream text-lg font-medium"
+              className="mt-10 px-10 py-4 rounded-full bg-green-600 text-white text-lg font-medium inline-flex items-center gap-3"
             >
-              Contact Us
+              <MessageCircle className="w-5 h-5" />
+              WhatsApp Us
             </motion.a>
           </motion.div>
         )}

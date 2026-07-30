@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
-import { Reveal } from '../components/animations/Reveal';
 import { TextReveal } from '../components/animations/TextReveal';
+import { Reveal } from '../components/animations/Reveal';
 
-const techs = [
-  { name: 'React', abbr: 'Re', color: '#61DAFB' },
-  { name: 'TypeScript', abbr: 'Ts', color: '#3178C6' },
-  { name: 'Node.js', abbr: 'No', color: '#339933' },
-  { name: 'Python', abbr: 'Py', color: '#3776AB' },
-  { name: 'FastAPI', abbr: 'Fa', color: '#009688' },
-  { name: 'Next.js', abbr: 'Nx', color: '#FFFFFF' },
-  { name: 'Docker', abbr: 'Dk', color: '#2496ED' },
-  { name: 'AWS', abbr: 'Aw', color: '#FF9900' },
-  { name: 'PostgreSQL', abbr: 'Pg', color: '#4169E1' },
-  { name: 'MongoDB', abbr: 'Mg', color: '#47A248' },
-  { name: 'TensorFlow', abbr: 'Tf', color: '#FF6F00' },
-  { name: 'Kubernetes', abbr: 'K8', color: '#326CE5' },
+const domains = [
+  { name: 'Machine Learning', abbr: 'ML', color: '#FF6F00' },
+  { name: 'Deep Learning', abbr: 'DL', color: '#E91E63' },
+  { name: 'Artificial Intelligence', abbr: 'AI', color: '#A855F7' },
+  { name: 'IoT', abbr: 'IoT', color: '#00BCD4' },
+  { name: 'Web Development', abbr: 'Web', color: '#61DAFB' },
+  { name: 'Android', abbr: 'And', color: '#3DDC84' },
+  { name: 'Blockchain', abbr: 'BC', color: '#F7931A' },
+  { name: 'Cloud Computing', abbr: 'CC', color: '#4285F4' },
+  { name: 'Cybersecurity', abbr: 'CS', color: '#FF5722' },
+  { name: 'Data Science', abbr: 'DS', color: '#9C27B0' },
+  { name: 'Computer Vision', abbr: 'CV', color: '#009688' },
+  { name: 'NLP', abbr: 'NLP', color: '#3F51B5' },
 ];
 
 export function TechStack() {
@@ -23,19 +23,19 @@ export function TechStack() {
       <div className="container-wide">
         <div className="max-w-2xl mb-16 md:mb-24">
           <Reveal>
-            <span className="label-mono mb-6 block">Technology</span>
+            <span className="label-mono mb-6 block">Domains We Cover</span>
           </Reveal>
           <div className="heading-xl text-ink">
-            <TextReveal text="Built with the" delay={0.1} />
+            <TextReveal text="Project domains" delay={0.1} />
             <br />
-            <TextReveal text="tools that matter." delay={0.25} />
+            <TextReveal text="we specialize in." delay={0.25} />
           </div>
         </div>
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 md:gap-5">
-          {techs.map((tech, i) => (
+          {domains.map((domain, i) => (
             <motion.div
-              key={tech.name}
+              key={domain.name}
               initial={{ opacity: 0, scale: 0.8, y: 20 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
@@ -46,14 +46,14 @@ export function TechStack() {
               <div
                 className="w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center font-bold text-lg transition-all duration-500"
                 style={{
-                  backgroundColor: `${tech.color}15`,
-                  color: tech.color,
+                  backgroundColor: `${domain.color}15`,
+                  color: domain.color,
                 }}
               >
-                {tech.abbr}
+                {domain.abbr}
               </div>
-              <span className="text-xs font-medium text-muted group-hover:text-ink transition-colors duration-300">
-                {tech.name}
+              <span className="text-xs font-medium text-muted group-hover:text-ink transition-colors duration-300 text-center px-1">
+                {domain.name}
               </span>
             </motion.div>
           ))}

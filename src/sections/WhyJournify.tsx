@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
-import { Shield, Layers, Zap, Code2, HeadphonesIcon, RefreshCcw } from 'lucide-react';
+import { Shield, Clock, Headphones, FileCheck, GraduationCap, BadgeCheck } from 'lucide-react';
 
 const features = [
-  { icon: <Shield className="w-5 h-5" />, title: 'Enterprise Security', desc: 'SOC2-compliant infrastructure with end-to-end encryption and zero-trust architecture.' },
-  { icon: <Layers className="w-5 h-5" />, title: 'Scalable Architecture', desc: 'Systems designed to grow from startup to enterprise without rebuilding.' },
-  { icon: <Zap className="w-5 h-5" />, title: 'Fast Delivery', desc: 'Rapid development cycles with continuous delivery pipelines.' },
-  { icon: <Code2 className="w-5 h-5" />, title: 'Modern Stack', desc: 'Built with React, TypeScript, Python, Kubernetes, and more.' },
-  { icon: <HeadphonesIcon className="w-5 h-5" />, title: 'Dedicated Support', desc: 'A committed team available 24/7 to ensure smooth operations.' },
-  { icon: <RefreshCcw className="w-5 h-5" />, title: 'Agile Process', desc: 'Iterative sprints with transparent communication and fast feedback loops.' },
+  { icon: <FileCheck className="w-5 h-5" />, title: 'Plagiarism-Free', desc: 'All content is 100% original. Turnitin reports included with every delivery.' },
+  { icon: <Clock className="w-5 h-5" />, title: 'On-Time Delivery', desc: 'We deliver on schedule — no delays, no excuses. Your deadlines are our priority.' },
+  { icon: <GraduationCap className="w-5 h-5" />, title: 'Viva Support', desc: 'We prepare you for viva voce with explanation sessions and Q&A practice.' },
+  { icon: <Shield className="w-5 h-5" />, title: '100% Confidential', desc: 'Your project details, source code and paper content are never shared with anyone.' },
+  { icon: <Headphones className="w-5 h-5" />, title: 'WhatsApp Support', desc: 'Direct communication on WhatsApp. We respond within 2 hours, every time.' },
+  { icon: <BadgeCheck className="w-5 h-5" />, title: 'Expert Team', desc: 'PhD scholars and experienced developers handle your projects and papers.' },
 ];
 
 export function WhyJournify() {
@@ -21,9 +21,9 @@ export function WhyJournify() {
             <span className="label-mono mb-6 block">Why Journify</span>
           </Reveal>
           <div className="heading-xl text-ink">
-            <TextReveal text="Built for teams that" delay={0.1} />
+            <TextReveal text="Why 500+ students" delay={0.1} />
             <br />
-            <TextReveal text="demand excellence." delay={0.3} />
+            <TextReveal text="trust us." delay={0.3} />
           </div>
         </div>
 
