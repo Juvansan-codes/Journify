@@ -19,52 +19,43 @@ export function JobCard({ title, department, location, experience, type, index }
       transition={{
         duration: 0.5,
         delay: index * 0.08,
-        ease: [0.25, 0.4, 0.25, 1],
       }}
     >
-      <motion.div
-        whileHover={{ y: -4, boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}
-        transition={{ duration: 0.3 }}
-        className="group bg-card rounded-2xl border border-border p-6 md:p-8 cursor-pointer transition-colors duration-300 hover:border-accent/30"
-      >
+      <div className="group bg-white border-4 border-black brutal-shadow p-6 md:p-8 transition-transform hover:-translate-y-1 hover:translate-x-1 hover:shadow-[4px_4px_0_0_#000]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex-1">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-accent bg-accent/8 px-2.5 py-1 rounded-md font-medium">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="font-mono text-xs uppercase font-black text-black bg-accent-yellow border-2 border-black px-3 py-1">
                 {department}
               </span>
-              <span className="font-mono text-xs uppercase tracking-wider text-text-secondary bg-bg-secondary px-2.5 py-1 rounded-md">
+              <span className="font-mono text-xs uppercase font-black text-black bg-accent-cyan border-2 border-black px-3 py-1">
                 {type}
               </span>
             </div>
-            <h3 className="text-lg font-bold text-text mb-3 group-hover:text-accent transition-colors duration-300">
+            <h3 className="text-xl font-black text-black mb-4 uppercase tracking-tight group-hover:text-accent-pink transition-colors">
               {title}
             </h3>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-text-secondary">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-4 text-sm font-bold text-black uppercase tracking-wide">
+              <span className="flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
                 {location}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
                 {experience}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-2">
+                <Briefcase className="w-4 h-4" />
                 {type}
               </span>
             </div>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark text-white text-sm font-medium hover:bg-accent transition-colors duration-300 whitespace-nowrap cursor-pointer"
-          >
+          <button className="flex items-center gap-2 px-6 py-3 border-4 border-black bg-accent-pink text-black text-sm font-black uppercase brutal-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer whitespace-nowrap">
             Apply Now
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </motion.button>
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

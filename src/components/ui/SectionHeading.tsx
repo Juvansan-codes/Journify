@@ -18,22 +18,22 @@ export function SectionHeading({
   const alignment = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
   return (
-    <div className={`max-w-3xl mb-16 md:mb-20 ${alignment} ${className}`}>
+    <div className={`max-w-4xl mb-16 md:mb-20 ${alignment} ${className}`}>
       {label && (
         <FadeIn delay={0}>
-          <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent font-medium mb-4 px-3 py-1.5 rounded-full border border-accent/20 bg-accent/5">
+          <span className="inline-block font-mono text-sm font-black uppercase tracking-widest text-black border-4 border-black bg-accent-yellow px-4 py-2 brutal-shadow mb-6">
             {label}
           </span>
         </FadeIn>
       )}
       <FadeIn delay={0.1}>
-        <h2 className="text-3xl sm:text-4xl md:text-[48px] font-extrabold text-text leading-[1.1] tracking-tight text-balance">
+        <h2 className="heading-xl">
           {title}
         </h2>
       </FadeIn>
       {description && (
         <FadeIn delay={0.2}>
-          <p className="mt-5 text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-6 text-xl font-bold text-black leading-relaxed max-w-3xl mx-auto border-t-4 border-black pt-6">
             {description}
           </p>
         </FadeIn>

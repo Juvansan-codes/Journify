@@ -5,7 +5,7 @@ import { Reveal } from '../components/animations/Reveal';
 
 const services = [
   {
-    icon: <Code2 className="w-6 h-6 text-blue-600" />,
+    icon: <Code2 className="w-8 h-8 text-black" />,
     badge: 'Most Popular',
     title: 'Project Implementation',
     tagline: 'Final Year & Mini Projects',
@@ -14,7 +14,7 @@ const services = [
     ctaText: 'Get Project Help',
   },
   {
-    icon: <FileText className="w-6 h-6 text-cyan-600" />,
+    icon: <FileText className="w-8 h-8 text-black" />,
     badge: 'IEEE / Springer',
     title: 'Conference Papers',
     tagline: 'Research Paper Writing',
@@ -23,7 +23,7 @@ const services = [
     ctaText: 'Order Paper',
   },
   {
-    icon: <BookOpen className="w-6 h-6 text-emerald-600" />,
+    icon: <BookOpen className="w-8 h-8 text-black" />,
     badge: 'Scopus / SCI',
     title: 'Journal Papers',
     tagline: 'Indexed Publication Support',
@@ -32,7 +32,7 @@ const services = [
     ctaText: 'Journal Support',
   },
   {
-    icon: <Presentation className="w-6 h-6 text-amber-600" />,
+    icon: <Presentation className="w-8 h-8 text-black" />,
     badge: 'Viva Ready',
     title: 'PPT Presentation',
     tagline: 'Professional Slide Design',
@@ -41,7 +41,7 @@ const services = [
     ctaText: 'Get PPT Slides',
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />,
+    icon: <ShieldCheck className="w-8 h-8 text-black" />,
     badge: 'Turnitin Safe',
     title: 'Plagiarism Removal',
     tagline: '& AI Content Humanizing',
@@ -52,92 +52,90 @@ const services = [
 ];
 
 export function Services() {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white', 'bg-accent-yellow'];
+  
   return (
-    <section id="services" className="py-28 md:py-36 bg-slate-100/70 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
+    <section id="services" className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
+      {/* Brutalist Grid pattern */}
+      <div className="absolute inset-0 opacity-100 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 2px, transparent 2px)', backgroundSize: '32px 32px' }} />
 
       <div className="container-wide relative z-10">
-        {/* Header */}
-        <div className="max-w-3xl mb-16 md:mb-24">
+        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
           <Reveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 mb-6 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-              <span className="label-mono text-blue-700 text-xs">WHAT WE DO</span>
+            <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+              <Sparkles className="w-5 h-5 text-black" />
+              <span>WHAT WE DO</span>
             </div>
           </Reveal>
           
-          <div className="heading-xl text-slate-900 mb-6">
+          <div className="heading-xl text-black mb-8 uppercase">
             <TextReveal text="Academic Services" delay={0.1} />
             <br />
-            <span className="gradient-text">
+            <span className="bg-accent-cyan px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="Built For Success." delay={0.25} />
             </span>
           </div>
 
           <Reveal delay={0.4}>
-            <p className="body-lg max-w-xl text-slate-600">
+            <p className="text-xl md:text-2xl font-bold text-black border-t-4 border-black pt-6 uppercase">
               From coding your final year project to writing IEEE papers and eliminating plagiarism — we deliver end-to-end support for engineering students.
             </p>
           </Reveal>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: i * 0.08, duration: 0.6, ease: 'easeOut' }}
-              className="group"
+              transition={{ delay: i * 0.08, duration: 0.6 }}
+              className="h-full"
             >
-              <div className="bg-white rounded-3xl p-8 border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full relative overflow-hidden">
-                {/* Top Badge & Icon */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-xs">
+              <div className={`bg-white border-4 border-black brutal-shadow p-8 flex flex-col h-full relative transition-transform hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000]`}>
+                
+                {/* Header: Icon & Badge */}
+                <div className="flex items-start justify-between mb-8">
+                  <div className={`w-16 h-16 ${bgColors[i % bgColors.length]} border-4 border-black brutal-shadow-sm flex items-center justify-center`}>
                     {service.icon}
                   </div>
-                  <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                  <span className="text-sm font-black uppercase text-black bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
                     {service.badge}
                   </span>
                 </div>
 
-                {/* Service Titles */}
-                <h3 className="text-xl font-extrabold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">
+                <h3 className="text-2xl font-black text-black mb-3 uppercase leading-tight">
                   {service.title}
                 </h3>
-                <p className="text-xs font-mono text-cyan-700 uppercase tracking-wider mb-4 font-medium">
+                <p className="text-sm font-black uppercase text-black bg-accent-yellow inline-block px-2 border-2 border-black mb-6 self-start tracking-wider">
                   {service.tagline}
                 </p>
 
-                {/* Description */}
-                <p className="text-xs text-slate-600 leading-relaxed mb-6 flex-1">
+                <p className="text-base font-bold text-black leading-relaxed mb-8 flex-1 border-t-4 border-black pt-6">
                   {service.desc}
                 </p>
 
-                {/* Features List */}
-                <div className="space-y-2.5 mb-8 pt-4 border-t border-slate-100">
+                <div className="space-y-4 mb-10">
                   {service.features.map((feat) => (
-                    <div key={feat} className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <div key={feat} className="flex items-center gap-4 text-sm font-black uppercase text-black">
+                      <div className="w-6 h-6 bg-accent-cyan border-2 border-black flex items-center justify-center flex-shrink-0">
+                        <CheckCircle2 className="w-4 h-4 text-black" />
+                      </div>
                       <span>{feat}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* WhatsApp Action CTA */}
                 <a
                   href="https://wa.me/917904203916"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-2xl bg-slate-900 border border-slate-800 hover:bg-emerald-600 text-white text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-md"
+                  className="w-full py-4 bg-black text-white text-base font-black uppercase border-4 border-black brutal-shadow hover:bg-accent-pink hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 group-hover/btn:text-white transition-colors" />
+                  <MessageCircle className="w-6 h-6" />
                   <span>{service.ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all" />
+                  <ArrowRight className="w-6 h-6" />
                 </a>
               </div>
             </motion.div>

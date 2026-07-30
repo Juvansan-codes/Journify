@@ -18,61 +18,63 @@ const serviceLinks = [
 ];
 
 const contactItems = [
-  { icon: <Mail className="w-4 h-4 text-blue-400" />, label: 'journifyorg@gmail.com', href: 'mailto:journifyorg@gmail.com' },
-  { icon: <MapPin className="w-4 h-4 text-cyan-400" />, label: 'Bengaluru, India', href: '#' },
-  { icon: <Phone className="w-4 h-4 text-emerald-400" />, label: '+91 79042 03916', href: 'tel:+917904203916' },
+  { icon: <Mail className="w-5 h-5" />, label: 'journifyorg@gmail.com', href: 'mailto:journifyorg@gmail.com' },
+  { icon: <MapPin className="w-5 h-5" />, label: 'Bengaluru, India', href: '#' },
+  { icon: <Phone className="w-5 h-5" />, label: '+91 79042 03916', href: 'tel:+917904203916' },
 ];
 
 const socials = ['LinkedIn', 'Twitter', 'Instagram'];
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 relative overflow-hidden">
+    <footer className="bg-black text-white border-t-8 border-black relative overflow-hidden">
       <div className="container-wide py-20 relative z-10">
         {/* Top Giant Brand Wordmark */}
         <Reveal delay={0}>
-          <div className="mb-16 border-b border-slate-800/80 pb-10">
-            <h2 className="text-[clamp(2.5rem,10vw,8.5rem)] font-extrabold text-white/[0.04] leading-none tracking-tight select-none">
-              JOURNIFY<span className="text-blue-500/20">.</span>
+          <div className="mb-16 border-b-4 border-white pb-10">
+            <h2 className="text-[clamp(3rem,12vw,10rem)] font-black text-white leading-none tracking-tighter uppercase select-none">
+              JOURNIFY<span className="text-accent-pink">.</span>
             </h2>
           </div>
         </Reveal>
 
         {/* 4 Column Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand & WhatsApp */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/images/logo.jpeg"
-                alt="Journify"
-                className="h-8 w-auto rounded-lg object-contain border border-slate-700"
-              />
-              <span className="text-base font-extrabold text-white">Journify<span className="text-blue-500">.</span></span>
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-accent-yellow p-1 border-4 border-white">
+                <img
+                  src="/images/logo.jpeg"
+                  alt="Journify"
+                  className="h-10 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <span className="text-2xl font-black uppercase text-white">Journify<span className="text-accent-yellow">.</span></span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed mb-6 max-w-xs">
-              India's trusted academic project implementation and IT fresher job matching platform.
+            <p className="text-lg font-bold text-white mb-8 border-l-4 border-accent-cyan pl-4 uppercase">
+              India's trusted academic project implementation & IT fresher job matching platform.
             </p>
             <a
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-md border border-emerald-500/30"
+              className="inline-flex items-center gap-2 px-6 py-3 border-4 border-white bg-accent-pink text-black text-sm font-black uppercase hover:-translate-y-1 hover:translate-x-1 hover:shadow-[4px_4px_0_0_#FFF] transition-all"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-5 h-5" />
               <span>WhatsApp Us Now</span>
             </a>
           </div>
 
           {/* Quick Links */}
           <div>
-            <p className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-4">Quick Links</p>
-            <ul className="space-y-2.5 text-xs">
+            <p className="text-xl font-black text-accent-yellow uppercase mb-6 inline-block border-b-4 border-accent-yellow">Quick Links</p>
+            <ul className="space-y-4 text-base font-bold uppercase">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="hover:text-white hover:underline transition-colors"
+                    className="hover:text-accent-cyan hover:pl-2 transition-all block"
                   >
                     {link.label}
                   </a>
@@ -83,18 +85,18 @@ export function Footer() {
 
           {/* Our Services */}
           <div>
-            <p className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-4">Our Services</p>
-            <ul className="space-y-2.5 text-xs">
+            <p className="text-xl font-black text-accent-cyan uppercase mb-6 inline-block border-b-4 border-accent-cyan">Our Services</p>
+            <ul className="space-y-4 text-base font-bold uppercase">
               {serviceLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-emerald-400 transition-colors flex items-center gap-1 group"
+                    className="hover:text-accent-pink hover:pl-2 transition-all flex items-center justify-between group"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="w-3 h-3 text-slate-500 group-hover:text-emerald-400 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </a>
                 </li>
               ))}
@@ -103,15 +105,15 @@ export function Footer() {
 
           {/* Contact Information */}
           <div>
-            <p className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-4">Contact Us</p>
-            <ul className="space-y-3 text-xs">
+            <p className="text-xl font-black text-accent-pink uppercase mb-6 inline-block border-b-4 border-accent-pink">Contact Us</p>
+            <ul className="space-y-6 text-base font-bold uppercase">
               {contactItems.map((item, idx) => (
                 <li key={idx}>
                   <a
                     href={item.href}
-                    className="flex items-center gap-2.5 hover:text-white transition-colors"
+                    className="flex items-center gap-4 hover:text-accent-yellow transition-colors group"
                   >
-                    {item.icon}
+                    <span className="p-2 border-2 border-white bg-black group-hover:bg-accent-yellow group-hover:text-black transition-colors">{item.icon}</span>
                     <span>{item.label}</span>
                   </a>
                 </li>
@@ -121,17 +123,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Journify Technologies. All rights reserved.</p>
+        <div className="pt-8 border-t-4 border-white flex flex-col sm:flex-row items-center justify-between gap-6 text-sm font-bold uppercase">
+          <p>© {new Date().getFullYear()} Journify Technologies.</p>
           <div className="flex items-center gap-6">
             {socials.map((s) => (
               <a
                 key={s}
                 href="#"
-                className="hover:text-slate-300 transition-colors flex items-center gap-1"
+                className="hover:text-accent-yellow transition-colors border-b-2 border-transparent hover:border-accent-yellow"
               >
-                <span>{s}</span>
-                <ArrowUpRight className="w-3 h-3" />
+                {s}
               </a>
             ))}
           </div>

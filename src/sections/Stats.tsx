@@ -9,13 +9,14 @@ const stats = [
 ];
 
 export function Stats() {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
   return (
-    <section className="py-20 bg-white border-y border-slate-200 relative overflow-hidden">
+    <section className="py-20 bg-black border-b-8 border-white relative overflow-hidden">
       <div className="container-wide">
         <Reveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6">
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center shadow-xs">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8">
+            {stats.map((stat, i) => (
+              <div key={stat.label} className={`${bgColors[i % bgColors.length]} p-8 border-4 border-white brutal-shadow text-center hover:-translate-y-2 hover:translate-x-2 transition-transform`}>
                 <StatCounter
                   value={stat.value}
                   suffix={stat.suffix}

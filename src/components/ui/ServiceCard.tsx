@@ -9,15 +9,18 @@ interface ServiceCardProps {
 }
 
 const iconMap: Record<string, React.ReactNode> = {
-  brain: <Brain className="w-6 h-6" />,
-  globe: <Globe className="w-6 h-6" />,
-  smartphone: <Smartphone className="w-6 h-6" />,
-  cloud: <Cloud className="w-6 h-6" />,
-  palette: <Palette className="w-6 h-6" />,
-  building: <Building2 className="w-6 h-6" />,
+  brain: <Brain className="w-8 h-8" />,
+  globe: <Globe className="w-8 h-8" />,
+  smartphone: <Smartphone className="w-8 h-8" />,
+  cloud: <Cloud className="w-8 h-8" />,
+  palette: <Palette className="w-8 h-8" />,
+  building: <Building2 className="w-8 h-8" />,
 };
 
 export function ServiceCard({ icon, title, description, index }: ServiceCardProps) {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
+  const bgColor = bgColors[index % bgColors.length];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -26,36 +29,26 @@ export function ServiceCard({ icon, title, description, index }: ServiceCardProp
       transition={{
         duration: 0.5,
         delay: index * 0.08,
-        ease: [0.25, 0.4, 0.25, 1],
       }}
+      className="h-full"
     >
-      <motion.div
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.3 }}
-        className="group relative bg-card rounded-2xl border border-border p-8 md:p-10 cursor-pointer transition-colors duration-300 hover:border-accent/40 h-full"
-      >
-        <div className="flex items-start justify-between mb-6">
-          <div className="w-12 h-12 rounded-xl bg-accent/8 flex items-center justify-center text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
-            {iconMap[icon] || <Globe className="w-6 h-6" />}
+      <div className={`group relative brutal-card brutal-hover p-8 md:p-10 cursor-pointer h-full ${bgColor} flex flex-col`}>
+        <div className="flex items-start justify-between mb-8">
+          <div className="w-16 h-16 bg-white border-4 border-black brutal-shadow flex items-center justify-center text-black">
+            {iconMap[icon] || <Globe className="w-8 h-8" />}
           </div>
-          <motion.div
-            className="text-text-secondary group-hover:text-accent transition-colors duration-300"
-            whileHover={{ x: 3, y: -3 }}
-          >
-            <ArrowUpRight className="w-5 h-5" />
-          </motion.div>
+          <div className="w-12 h-12 bg-black text-white flex items-center justify-center border-4 border-black brutal-shadow group-hover:bg-white group-hover:text-black transition-colors">
+            <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          </div>
         </div>
 
-        <h3 className="text-xl font-bold text-text mb-3 group-hover:text-accent transition-colors duration-300">
+        <h3 className="text-2xl font-black text-black mb-4 uppercase">
           {title}
         </h3>
-        <p className="text-text-secondary text-[15px] leading-relaxed">
+        <p className="text-black font-bold text-base leading-relaxed border-t-4 border-black pt-4 mt-auto">
           {description}
         </p>
-
-        {/* Subtle gradient overlay on hover */}
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

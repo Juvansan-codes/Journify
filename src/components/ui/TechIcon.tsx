@@ -2,11 +2,13 @@ import { motion } from 'framer-motion';
 
 interface TechIconProps {
   name: string;
-  color: string;
   index: number;
 }
 
-export function TechIcon({ name, color, index }: TechIconProps) {
+export function TechIcon({ name, index }: TechIconProps) {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
+  const bgColor = bgColors[index % bgColors.length];
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
@@ -15,25 +17,18 @@ export function TechIcon({ name, color, index }: TechIconProps) {
       transition={{
         duration: 0.4,
         delay: index * 0.05,
-        ease: [0.25, 0.4, 0.25, 1],
       }}
       whileHover={{ y: -6, scale: 1.05 }}
-      className="group flex flex-col items-center gap-3 cursor-pointer"
+      className="group flex flex-col items-center gap-4 cursor-pointer"
     >
       <div
-        className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center transition-all duration-300 border border-border group-hover:border-transparent group-hover:shadow-lg"
-        style={{
-          backgroundColor: `${color}08`,
-        }}
+        className={`w-20 h-20 md:w-24 md:h-24 flex items-center justify-center border-4 border-black brutal-shadow ${bgColor} transition-transform group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none`}
       >
-        <span
-          className="text-xl md:text-2xl font-bold transition-colors duration-300"
-          style={{ color }}
-        >
+        <span className="text-3xl md:text-4xl font-black text-black uppercase">
           {name.slice(0, 2).toUpperCase()}
         </span>
       </div>
-      <span className="font-mono text-xs text-text-secondary group-hover:text-text transition-colors duration-300">
+      <span className="font-mono text-sm font-black text-black uppercase bg-white border-2 border-black px-3 py-1 group-hover:bg-black group-hover:text-white transition-colors">
         {name}
       </span>
     </motion.div>

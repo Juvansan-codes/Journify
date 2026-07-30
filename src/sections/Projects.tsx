@@ -31,21 +31,23 @@ const faqs = [
 ];
 
 export function Projects() {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
+
   return (
-    <section id="faq" className="py-28 md:py-36 bg-slate-50 relative overflow-hidden">
+    <section id="faq" className="py-28 md:py-36 bg-accent-cyan border-b-8 border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-          <div className="max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-16 bg-white border-4 border-black brutal-shadow p-6 md:p-12">
+          <div className="max-w-3xl">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 mb-6 shadow-xs">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-600" />
-                <span className="label-mono text-blue-700 text-xs">FREQUENTLY ASKED QUESTIONS</span>
+              <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+                <HelpCircle className="w-5 h-5 text-black" />
+                <span>FREQUENTLY ASKED QUESTIONS</span>
               </div>
             </Reveal>
-            <div className="heading-xl text-slate-900">
+            <div className="heading-xl text-black uppercase">
               <TextReveal text="Have Questions?" delay={0.1} />
               <br />
-              <span className="gradient-text">
+              <span className="bg-accent-yellow px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
                 <TextReveal text="We Have Answers." delay={0.25} />
               </span>
             </div>
@@ -56,17 +58,16 @@ export function Projects() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-sm border border-emerald-500/20"
+              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-5 bg-black text-white text-base font-black uppercase border-4 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Ask Us on WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <MessageCircle className="w-6 h-6" />
+              <span>Ask on WhatsApp</span>
+              <ArrowUpRight className="w-6 h-6" />
             </a>
           </Reveal>
         </div>
 
-        {/* FAQ Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-8">
           {faqs.map((faq, i) => (
             <motion.div
               key={faq.question}
@@ -75,18 +76,17 @@ export function Projects() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.06, duration: 0.5 }}
             >
-              <div className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col justify-between group">
+              <div className={`bg-white border-4 border-black brutal-shadow p-8 h-full flex flex-col justify-between hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000] transition-all`}>
                 <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-xs font-mono font-bold text-blue-700">
+                  <div className="flex items-start gap-4 mb-6">
+                    <span className={`w-14 h-14 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center text-xl font-black text-black brutal-shadow-sm flex-shrink-0`}>
                       0{i + 1}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-xl font-black text-black uppercase leading-tight pt-2">
                       {faq.question}
                     </h3>
                   </div>
-
-                  <p className="text-xs text-slate-600 leading-relaxed pl-10">
+                  <p className="text-base font-bold text-black leading-relaxed border-t-4 border-black pt-6">
                     {faq.answer}
                   </p>
                 </div>

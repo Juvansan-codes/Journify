@@ -4,49 +4,51 @@ import { TextReveal } from '../components/animations/TextReveal';
 import { Code2 } from 'lucide-react';
 
 const domains = [
-  { name: 'Machine Learning', abbr: 'ML', color: '#2563EB' },
-  { name: 'Deep Learning', abbr: 'DL', color: '#0284C7' },
-  { name: 'Artificial Intelligence', abbr: 'AI', color: '#0EA5E9' },
-  { name: 'Internet of Things', abbr: 'IoT', color: '#06B6D4' },
-  { name: 'Web Development', abbr: 'Web', color: '#0284C7' },
-  { name: 'Android / Mobile', abbr: 'App', color: '#10B981' },
-  { name: 'Blockchain Tech', abbr: 'BC', color: '#F59E0B' },
-  { name: 'Cloud Computing', abbr: 'CC', color: '#2563EB' },
-  { name: 'Cybersecurity', abbr: 'CS', color: '#EF4444' },
-  { name: 'Data Science', abbr: 'DS', color: '#0284C7' },
-  { name: 'Computer Vision', abbr: 'CV', color: '#14B8A6' },
-  { name: 'NLP & LLMs', abbr: 'NLP', color: '#2563EB' },
+  { name: 'Machine Learning', abbr: 'ML' },
+  { name: 'Deep Learning', abbr: 'DL' },
+  { name: 'Artificial Intelligence', abbr: 'AI' },
+  { name: 'Internet of Things', abbr: 'IoT' },
+  { name: 'Web Development', abbr: 'Web' },
+  { name: 'Android / Mobile', abbr: 'App' },
+  { name: 'Blockchain Tech', abbr: 'BC' },
+  { name: 'Cloud Computing', abbr: 'CC' },
+  { name: 'Cybersecurity', abbr: 'CS' },
+  { name: 'Data Science', abbr: 'DS' },
+  { name: 'Computer Vision', abbr: 'CV' },
+  { name: 'NLP & LLMs', abbr: 'NLP' },
 ];
 
 export function TechStack() {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
+
   return (
-    <section className="py-28 md:py-36 bg-slate-100/70 relative overflow-hidden">
+    <section className="py-28 md:py-36 bg-accent-cyan border-b-8 border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
-        <div className="max-w-3xl mb-16 md:mb-24">
+        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
           <Reveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 mb-6 shadow-xs">
-              <Code2 className="w-3.5 h-3.5 text-blue-600" />
-              <span className="label-mono text-blue-700 text-xs">TECHNICAL EXPERTISE</span>
+            <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+              <Code2 className="w-5 h-5 text-black" />
+              <span>TECHNICAL EXPERTISE</span>
             </div>
           </Reveal>
           
-          <div className="heading-xl text-slate-900 mb-4">
+          <div className="heading-xl text-black mb-8 uppercase">
             <TextReveal text="Engineering Domains" delay={0.1} />
             <br />
-            <span className="gradient-text">
+            <span className="bg-accent-yellow px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="We Cover." delay={0.25} />
             </span>
           </div>
 
           <Reveal delay={0.4}>
-            <p className="body-lg max-w-lg text-slate-600">
+            <p className="text-xl md:text-2xl font-bold text-black border-t-4 border-black pt-6 uppercase">
               Our engineering team builds final year projects and writes research papers across all modern computer science and electronics domains.
             </p>
           </Reveal>
         </div>
 
         {/* Domain Badge Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
           {domains.map((domain, i) => (
             <motion.div
               key={domain.name}
@@ -54,20 +56,14 @@ export function TechStack() {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.03, duration: 0.4 }}
-              whileHover={{ y: -6, scale: 1.03 }}
-              className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col items-center text-center group"
+              className={`bg-white p-6 border-4 border-black brutal-shadow hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000] transition-all cursor-pointer flex flex-col items-center text-center group`}
             >
               <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center font-bold font-mono text-base mb-3 transition-transform duration-300 group-hover:scale-110 shadow-xs"
-                style={{
-                  backgroundColor: `${domain.color}15`,
-                  color: domain.color,
-                  border: `1px solid ${domain.color}30`,
-                }}
+                className={`w-16 h-16 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center font-black font-mono text-xl mb-4 group-hover:scale-110 transition-transform brutal-shadow-sm`}
               >
                 {domain.abbr}
               </div>
-              <span className="text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+              <span className="text-sm font-black uppercase text-black leading-tight">
                 {domain.name}
               </span>
             </motion.div>

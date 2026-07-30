@@ -17,25 +17,24 @@ export function TimelineStep({ number, title, description, index, isLast }: Time
       transition={{
         duration: 0.5,
         delay: index * 0.1,
-        ease: [0.25, 0.4, 0.25, 1],
       }}
-      className="flex flex-col items-center text-center flex-shrink-0 w-44 md:w-52 relative"
+      className="flex flex-col items-center text-center flex-shrink-0 w-56 md:w-64 relative group"
     >
       {/* Connecting line */}
       {!isLast && (
-        <div className="absolute top-6 left-[calc(50%+28px)] w-[calc(100%-16px)] h-[1px] bg-border hidden md:block" />
+        <div className="absolute top-8 left-[calc(50%+32px)] w-[calc(100%-16px)] h-2 bg-black hidden md:block" />
       )}
 
-      {/* Number circle */}
+      {/* Number box */}
       <motion.div
         whileHover={{ scale: 1.1 }}
-        className="w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold mb-5 relative z-10"
+        className="w-16 h-16 bg-accent-pink text-black border-4 border-black brutal-shadow flex items-center justify-center text-xl font-black mb-6 relative z-10"
       >
         {number}
       </motion.div>
 
-      <h4 className="text-base font-bold text-text mb-2">{title}</h4>
-      <p className="text-sm text-text-secondary leading-relaxed">{description}</p>
+      <h4 className="text-xl font-black text-black mb-3 uppercase">{title}</h4>
+      <p className="text-black font-bold text-sm leading-relaxed border-t-4 border-black pt-3">{description}</p>
     </motion.div>
   );
 }

@@ -50,22 +50,24 @@ const testimonials = [
 export function Testimonials() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true });
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section className="py-28 md:py-36 bg-slate-100/70 relative overflow-hidden">
-      <div className="container-wide mb-16">
+    <section className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 2px, transparent 2px)', backgroundSize: '32px 32px' }} />
+      <div className="container-wide mb-16 relative z-10">
         <Reveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 mb-6 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="label-mono text-emerald-700 text-xs">STUDENT REVIEWS</span>
+          <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+            <Sparkles className="w-5 h-5 text-black" />
+            <span>STUDENT REVIEWS</span>
           </div>
         </Reveal>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="heading-xl text-slate-900 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
+          <div className="heading-xl text-black max-w-2xl uppercase">
             <TextReveal text="What Students Say" delay={0.1} />
             <br />
-            <span className="gradient-text">
+            <span className="bg-accent-cyan px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="After Delivery." delay={0.25} />
             </span>
           </div>
@@ -75,9 +77,9 @@ export function Testimonials() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-sm border border-emerald-500/20"
+              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-4 bg-black text-white text-base font-black uppercase border-4 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-6 h-6" />
               <span>Join 500+ Happy Students</span>
             </a>
           </Reveal>
@@ -85,44 +87,41 @@ export function Testimonials() {
       </div>
 
       {/* Marquee Container */}
-      <div ref={containerRef} className="relative w-full">
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-slate-100 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-slate-100 to-transparent z-10 pointer-events-none" />
-
+      <div ref={containerRef} className="relative w-full py-12 border-y-8 border-black bg-accent-yellow">
         <motion.div
-          className="flex gap-6 px-10"
-          animate={isInView ? { x: [0, -900] } : {}}
+          className="flex gap-8 px-10"
+          animate={isInView ? { x: [0, -1400] } : {}}
           transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
         >
           {[...testimonials, ...testimonials].map((t, i) => (
             <div
               key={`${t.name}-${i}`}
-              className="bg-white rounded-3xl p-7 w-[340px] sm:w-[420px] flex-shrink-0 border border-slate-200 shadow-sm flex flex-col justify-between"
+              className={`bg-white p-8 w-[340px] sm:w-[420px] flex-shrink-0 border-4 border-black brutal-shadow flex flex-col justify-between`}
             >
               <div>
-                {/* Rating & Quote Icon */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center justify-between mb-6 pb-4 border-b-4 border-black">
+                  <div className="flex items-center gap-2">
                     {[...Array(t.rating)].map((_, idx) => (
-                      <Star key={idx} className="w-4 h-4 fill-amber-400" />
+                      <Star key={idx} className="w-6 h-6 fill-black text-black" />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-blue-500/20" />
+                  <div className={`w-12 h-12 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center brutal-shadow-sm`}>
+                    <Quote className="w-6 h-6 text-black" />
+                  </div>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed mb-6 italic">
+                <p className="text-base font-bold text-black leading-relaxed mb-8 uppercase">
                   "{t.quote}"
                 </p>
               </div>
 
-              {/* Author Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white text-xs font-bold shadow-xs">
+              <div className="flex items-center gap-4 pt-4 border-t-4 border-black">
+                <div className={`w-14 h-14 border-4 border-black ${bgColors[(i+1) % bgColors.length]} flex items-center justify-center text-black text-lg font-black brutal-shadow-sm flex-shrink-0`}>
                   {t.initials}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{t.name}</p>
-                  <p className="text-[11px] text-slate-500">{t.role} • {t.company}</p>
+                  <p className="text-lg font-black text-black uppercase">{t.name}</p>
+                  <p className="text-xs font-bold text-black uppercase bg-accent-cyan border-2 border-black px-2 py-1 mt-1 inline-block">{t.role} • {t.company}</p>
                 </div>
               </div>
             </div>

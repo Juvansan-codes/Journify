@@ -11,6 +11,9 @@ interface TestimonialCardProps {
 }
 
 export function TestimonialCard({ quote, name, role, company, initials, index }: TestimonialCardProps) {
+  const bgColors = ['bg-white', 'bg-accent-yellow', 'bg-accent-pink', 'bg-accent-cyan'];
+  const bgColor = bgColors[index % bgColors.length];
+  
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -19,22 +22,25 @@ export function TestimonialCard({ quote, name, role, company, initials, index }:
       transition={{
         duration: 0.5,
         delay: index * 0.1,
-        ease: [0.25, 0.4, 0.25, 1],
       }}
-      className="glass rounded-2xl p-8 md:p-10 min-w-[320px] md:min-w-[400px] flex-shrink-0 relative"
+      className={`${bgColor} border-4 border-black brutal-shadow p-8 md:p-10 min-w-[320px] md:min-w-[400px] flex-shrink-0 relative group brutal-hover`}
     >
-      <Quote className="w-8 h-8 text-accent/20 mb-6" />
-      <p className="text-text text-[15px] md:text-base leading-relaxed mb-8">
+      <div className="absolute -top-6 -left-6 bg-black text-white p-3 border-4 border-black brutal-shadow z-10">
+        <Quote className="w-8 h-8" />
+      </div>
+      
+      <p className="text-black font-bold text-lg md:text-xl leading-relaxed mb-8 pt-4 uppercase">
         "{quote}"
       </p>
-      <div className="flex items-center gap-4">
-        <div className="w-11 h-11 rounded-full bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center text-white text-sm font-bold">
+      
+      <div className="flex items-center gap-4 border-t-4 border-black pt-6">
+        <div className="w-14 h-14 bg-black flex items-center justify-center text-white text-xl font-black brutal-shadow">
           {initials}
         </div>
         <div>
-          <p className="font-semibold text-text text-sm">{name}</p>
-          <p className="text-text-secondary text-xs">
-            {role}, {company}
+          <p className="font-black text-black text-lg uppercase">{name}</p>
+          <p className="text-black font-bold text-sm uppercase tracking-wide">
+            {role} @ {company}
           </p>
         </div>
       </div>

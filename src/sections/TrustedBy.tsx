@@ -9,29 +9,28 @@ const universities = [
 ];
 
 export function TrustedBy() {
+  const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
   return (
-    <section className="py-10 border-y border-slate-200 bg-white relative overflow-hidden">
+    <section className="py-12 border-b-8 border-black bg-white relative overflow-hidden">
       <Reveal>
-        <div className="flex items-center justify-center gap-2 mb-6">
-          <GraduationCap className="w-4 h-4 text-blue-600" />
-          <p className="text-center label-mono text-blue-600 text-xs tracking-wider">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div className="w-12 h-12 bg-accent-cyan border-4 border-black flex items-center justify-center brutal-shadow-sm">
+            <GraduationCap className="w-6 h-6 text-black" />
+          </div>
+          <p className="text-center text-black font-black uppercase tracking-widest text-sm bg-accent-pink border-4 border-black px-6 py-3 brutal-shadow-sm">
             TRUSTED BY STUDENTS ACROSS TOP UNIVERSITIES
           </p>
         </div>
       </Reveal>
 
-      <div className="relative w-full">
-        {/* Left & Right gradient blur overlays */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
+      <div className="relative w-full border-y-8 border-black bg-black py-6">
         <div className="flex gap-6 items-center animate-marquee">
           {universities.map((uni, i) => (
             <div
               key={`${uni}-${i}`}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all duration-300 whitespace-nowrap select-none flex-shrink-0 shadow-xs"
+              className={`flex items-center gap-3 px-6 py-3 border-4 border-black font-black text-black uppercase whitespace-nowrap select-none flex-shrink-0 brutal-shadow-sm ${bgColors[i % bgColors.length]} hover:-translate-y-1 hover:translate-x-1 hover:shadow-none transition-all`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+              <span className="w-3 h-3 bg-black border-2 border-white" />
               {uni}
             </div>
           ))}

@@ -17,57 +17,46 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top scroll progress indicator */}
       <motion.div
-        className="scroll-progress"
-        style={{ scaleX: progress, background: '#2563EB' }}
+        className="fixed top-0 left-0 right-0 h-2 origin-left z-[60]"
+        style={{ scaleX: progress, background: '#FF00E5' }}
       />
 
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'py-3 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm'
-            : 'py-5 bg-transparent'
+        className={`fixed top-2 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? 'py-2 bg-white border-b-4 border-black shadow-[0_4px_0_0_#000]' : 'py-4 bg-white/0'
         }`}
       >
         <div className="container-wide">
           <nav className="flex items-center justify-between">
             {/* Logo */}
             <a href="#home" className="flex items-center gap-3 group">
-              <div className="relative">
+              <div className="relative border-4 border-black bg-accent-yellow p-1 brutal-shadow group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
                 <img
                   src="/images/logo.jpeg"
                   alt="Journify"
-                  className="h-9 w-auto rounded-xl object-contain border border-slate-200 shadow-sm group-hover:scale-105 transition-transform duration-300"
+                  className="h-8 w-auto object-contain mix-blend-multiply"
                 />
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
               </div>
               <div className="flex flex-col">
-                <span className="text-base font-extrabold tracking-tight text-slate-900 flex items-center gap-0.5">
-                  Journify<span className="text-blue-600">.</span>
-                </span>
-                <span className="text-[10px] font-mono text-slate-500 tracking-wider uppercase -mt-1 hidden sm:block">
-                  Academic & Tech
+                <span className="text-2xl font-black uppercase tracking-tight text-black">
+                  Journify
                 </span>
               </div>
             </a>
 
             {/* Desktop Nav links */}
-            <div className="hidden lg:flex items-center gap-1 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
+            <div className={`hidden lg:flex items-center gap-2 ${isScrolled ? '' : 'bg-white border-4 border-black brutal-shadow px-4 py-2'}`}>
               {links.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="relative px-4 py-2 text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors duration-300 group"
+                  className="px-4 py-2 text-sm font-black uppercase text-black hover:bg-accent-cyan border-2 border-transparent hover:border-black transition-colors"
                 >
                   {link.label}
-                  <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-blue-600 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 rounded-full" />
                 </a>
               ))}
             </div>
@@ -78,38 +67,37 @@ export function Navbar() {
                 href="https://wa.me/917904203916"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all duration-300 border border-emerald-500/20 group"
+                className="hidden sm:inline-flex items-center gap-2 px-6 py-3 border-4 border-black bg-accent-cyan text-black text-sm font-black uppercase brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
+                <MessageCircle className="w-5 h-5" />
                 <span>WhatsApp Us</span>
               </a>
 
               {/* Mobile menu trigger */}
               <button
                 onClick={() => setOpen(!open)}
-                className="lg:hidden w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-blue-600 cursor-pointer shadow-sm"
-                aria-label="Toggle navigation menu"
+                className="lg:hidden w-12 h-12 bg-accent-yellow border-4 border-black flex items-center justify-center text-black brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer"
               >
-                {open ? <X className="w-5 h-5 text-blue-600" /> : <Menu className="w-5 h-5" />}
+                {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </nav>
         </div>
       </motion.header>
 
-      {/* Mobile Fullscreen Menu Drawer */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-white/98 backdrop-blur-2xl flex flex-col justify-center items-center lg:hidden px-6"
+            className="fixed inset-0 z-40 bg-accent-pink border-l-8 border-black flex flex-col justify-center items-center lg:hidden px-6 pt-20"
           >
-            <div className="w-full max-w-sm flex flex-col items-center gap-4">
-              <span className="label-mono text-xs text-blue-600 mb-4 inline-flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5" /> Navigation
+            <div className="w-full max-w-sm flex flex-col items-center gap-6">
+              <span className="font-mono text-sm font-black uppercase bg-white border-4 border-black px-4 py-2 text-black brutal-shadow mb-4 flex items-center gap-2">
+                <Sparkles className="w-4 h-4" /> Navigation
               </span>
               
               {links.map((link, i) => (
@@ -117,10 +105,10 @@ export function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.4 }}
-                  className="w-full text-center py-3 text-xl font-bold text-slate-800 hover:text-blue-600 hover:bg-slate-100/80 rounded-2xl transition-all border border-transparent hover:border-slate-200"
+                  className="w-full text-center py-4 text-3xl font-black uppercase text-black bg-white border-4 border-black brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
                 >
                   {link.label}
                 </motion.a>
@@ -134,10 +122,10 @@ export function Navbar() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mt-6 w-full py-4 rounded-2xl bg-emerald-600 text-white font-bold text-center inline-flex items-center justify-center gap-3 shadow-md border border-emerald-500/20"
+                className="mt-8 w-full py-5 bg-accent-cyan border-4 border-black text-black font-black uppercase text-xl text-center flex items-center justify-center gap-3 brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
               >
-                <MessageCircle className="w-5 h-5" />
-                Chat on WhatsApp Now
+                <MessageCircle className="w-6 h-6" />
+                Chat Now
               </motion.a>
             </div>
           </motion.div>
