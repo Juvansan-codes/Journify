@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
@@ -63,6 +64,12 @@ export function Navbar() {
 
             {/* Right Action buttons */}
             <div className="flex items-center gap-3">
+              <Link
+                to="/login"
+                className="hidden sm:inline-flex items-center gap-2 px-6 py-3 border-4 border-black bg-white text-black text-sm font-black uppercase brutal-shadow hover:bg-accent-yellow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+              >
+                Login
+              </Link>
               <a
                 href="https://wa.me/917904203916"
                 target="_blank"
@@ -113,6 +120,21 @@ export function Navbar() {
                   {link.label}
                 </motion.a>
               ))}
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="w-full flex gap-4 mt-4"
+              >
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  className="flex-1 py-5 bg-white border-4 border-black text-black font-black uppercase text-xl text-center flex items-center justify-center brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                >
+                  Login
+                </Link>
+              </motion.div>
 
               <motion.a
                 href="https://wa.me/917904203916"

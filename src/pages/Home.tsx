@@ -9,6 +9,7 @@ import { Projects } from '../sections/Projects';
 import { TechStack } from '../sections/TechStack';
 import { Testimonials } from '../sections/Testimonials';
 import { Stats } from '../sections/Stats';
+import { SecurityTrust } from '../sections/SecurityTrust';
 import { FinalCTA } from '../sections/FinalCTA';
 
 export function Home() {
@@ -24,6 +25,7 @@ export function Home() {
       <Projects />
       <TechStack />
       <Testimonials />
+      <SecurityTrust />
       <Stats />
       <FinalCTA />
     </>

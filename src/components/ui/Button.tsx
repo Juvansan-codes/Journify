@@ -11,6 +11,7 @@ interface ButtonProps {
   href?: string;
   target?: string;
   rel?: string;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 export function Button({
@@ -22,6 +23,7 @@ export function Button({
   href,
   target,
   rel,
+  type = 'button',
 }: ButtonProps) {
   const base =
     'inline-flex items-center justify-center font-bold rounded-none border-4 border-black brutal-shadow brutal-hover cursor-pointer select-none relative overflow-hidden transition-all duration-200 uppercase tracking-widest';
@@ -44,11 +46,11 @@ export function Button({
   const cls = `${base} ${variants[variant] || variants.primary} ${sizes[size]} ${className}`;
 
   const inner = (
-    <span className={cls} onClick={onClick}>
+    <button type={type} className={cls} onClick={onClick}>
       <span className="relative z-10 flex items-center gap-2">
         {children}
       </span>
-    </span>
+    </button>
   );
 
   if (href) {
