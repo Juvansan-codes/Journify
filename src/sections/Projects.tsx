@@ -1,86 +1,94 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, HelpCircle } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 
 const faqs = [
   {
     question: 'Where can I buy final year project implementation in India?',
-    answer: 'You can buy final year project implementation at Journify. We provide complete implementation with source code, documentation, synopsis, PPT and viva support for engineering students across India.',
+    answer: 'You can get complete final year project implementation at Journify Technologies. We provide full source code, detailed documentation, synopsis, presentation slides, and viva voice preparation support for engineering students across India.',
   },
   {
-    question: 'How to buy mini project for engineering students?',
-    answer: 'Click Apply Now, WhatsApp opens automatically, our team discusses your requirements and delivers your complete mini project with source code and documentation.',
+    question: 'How do I order a mini project for engineering semesters?',
+    answer: 'Ordering a mini project is simple. Click the WhatsApp button on any service card, chat directly with our technical team, share your syllabus or idea, and get your complete code delivered on schedule.',
   },
   {
-    question: 'Where to buy conference paper writing service?',
-    answer: 'Journify provides conference paper writing service in IEEE and Springer format for engineering students across Tamil Nadu and all over India.',
+    question: 'Where can I get IEEE or Springer conference paper writing assistance?',
+    answer: 'Journify Technologies provides professional conference paper writing formatted in strict IEEE or Springer layouts. Our papers are authored by PhD scholars with 100% original methodologies and Turnitin plagiarism reports.',
   },
   {
-    question: 'How to buy Scopus journal paper?',
-    answer: 'You can buy Scopus indexed journal paper writing service at Journify. Our service includes full paper writing, abstract, results, references and plagiarism-free guarantee.',
+    question: 'Can I get support for Scopus & SCI indexed journal publication?',
+    answer: 'Yes! We assist with Scopus and SCI indexed journal paper writing, empirical result generation, architecture diagrams, citations, and journal submission support.',
   },
   {
-    question: 'Is buying project implementation safe?',
-    answer: 'Yes. Journify provides fully confidential academic assistance. Your project details, source code and paper content are never shared with anyone. We serve 500+ students with 98% satisfaction rate.',
+    question: 'Is your project implementation service confidential & safe?',
+    answer: '100% Yes. All student details, source code, dataset files, and research papers remain strictly confidential. We never share or resell your project work to third parties.',
   },
   {
-    question: 'Which domains are covered?',
-    answer: 'We cover all engineering domains — Machine Learning, Deep Learning, AI, IoT, Web Development, Android, Blockchain, Cloud Computing, Cybersecurity, Data Science, Computer Vision, NLP and more.',
+    question: 'Which engineering domains and technologies do you cover?',
+    answer: 'We cover all major CS/IT/ECE domains: Machine Learning, Deep Learning, AI, IoT, Web Development (React/Node/Python), Android, Blockchain, Cloud Computing, Cybersecurity, Data Science, NLP, and Computer Vision.',
   },
 ];
 
 export function Projects() {
   return (
-    <section id="faq" className="py-32 md:py-44 bg-cream">
-      <div className="container-wide">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20 md:mb-28">
+    <section id="faq" className="py-28 md:py-36 bg-slate-950 relative overflow-hidden">
+      <div className="container-wide relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="label-mono mb-6 block">Questions?</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
+                <HelpCircle className="w-3.5 h-3.5 text-indigo-400" />
+                <span className="label-mono text-indigo-400 text-xs">FREQUENTLY ASKED QUESTIONS</span>
+              </div>
             </Reveal>
-            <div className="heading-xl text-ink">
-              <TextReveal text="Frequently asked" delay={0.1} />
+            <div className="heading-xl text-white">
+              <TextReveal text="Have Questions?" delay={0.1} />
               <br />
-              <TextReveal text="questions." delay={0.25} />
+              <span className="gradient-text">
+                <TextReveal text="We Have Answers." delay={0.25} />
+              </span>
             </div>
           </div>
+
           <Reveal delay={0.3}>
             <a
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-sm font-medium text-green-400 hover:text-green-300 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold hover:bg-emerald-500 transition-colors shadow-md border border-emerald-400/30"
             >
               <MessageCircle className="w-4 h-4" />
-              Still have questions? WhatsApp us
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <span>Ask Us on WhatsApp</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </Reveal>
         </div>
 
-        {/* FAQ cards */}
-        <div className="space-y-4">
+        {/* FAQ Cards Grid */}
+        <div className="grid md:grid-cols-2 gap-6">
           {faqs.map((faq, i) => (
             <motion.div
               key={faq.question}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group bg-card rounded-2xl border border-white/[0.08] hover:border-accent/40 transition-all duration-500 overflow-hidden"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.06, duration: 0.5 }}
             >
-              <div className="p-8 md:p-10">
-                <div className="flex items-start gap-4">
-                  <span className="label-mono-muted text-[11px] mt-1 flex-shrink-0">0{i + 1}</span>
-                  <div>
-                    <h3 className="text-lg font-bold text-ink mb-3 group-hover:text-accent transition-colors duration-400">
+              <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-indigo-500/40 transition-all duration-400 h-full flex flex-col justify-between group">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="w-7 h-7 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-xs font-mono font-bold text-indigo-400">
+                      0{i + 1}
+                    </span>
+                    <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
                       {faq.question}
                     </h3>
-                    <p className="text-sm text-muted leading-relaxed">
-                      {faq.answer}
-                    </p>
                   </div>
+
+                  <p className="text-xs text-slate-400 leading-relaxed pl-10">
+                    {faq.answer}
+                  </p>
                 </div>
               </div>
             </motion.div>

@@ -1,107 +1,144 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin, Briefcase } from 'lucide-react';
+import { ArrowUpRight, MapPin, Sparkles, Building2 } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 
 const jobs = [
   {
-    title: 'Software Developer',
+    title: 'Software Engineer (Fresher)',
+    company: 'Leading Tech MNC',
     dept: 'Engineering',
-    location: 'Remote / India',
-    level: 'Fresher',
-    desc: 'Build full-stack applications using modern web technologies. Great opportunity for fresh graduates.',
+    location: 'Bengaluru / Remote',
+    level: '0-1 Yrs Exp',
+    type: 'Full-time',
+    desc: 'Develop modern web applications, write backend REST APIs, and work with React, Node.js and PostgreSQL.',
   },
   {
-    title: 'Data Analyst',
+    title: 'Data Analyst Associate',
+    company: 'Analytics Firm',
     dept: 'Data Science',
-    location: 'Bengaluru',
-    level: 'Fresher',
-    desc: 'Analyze datasets, build dashboards and derive insights using Python, SQL and BI tools.',
+    location: 'Chennai / Hybrid',
+    level: 'Fresh Graduates',
+    type: 'Full-time',
+    desc: 'Analyze business datasets, build interactive dashboards with PowerBI/Tableau, and execute SQL queries.',
   },
   {
-    title: 'Python Developer',
-    dept: 'Engineering',
+    title: 'Python Developer Trainee',
+    company: 'AI Product Startup',
+    dept: 'Backend',
     location: 'Remote',
-    level: 'Fresher–Junior',
-    desc: 'Develop backend services and automation scripts using Python, FastAPI and Django.',
+    level: '2024 / 2025 Passouts',
+    type: 'Full-time',
+    desc: 'Build scalable Python web services using Django/FastAPI and integrate machine learning API endpoints.',
   },
   {
-    title: 'UI/UX Designer',
-    dept: 'Design',
-    location: 'Chennai',
+    title: 'UI/UX Design Intern / Junior',
+    company: 'Digital Agency',
+    dept: 'Product Design',
+    location: 'Coimbatore / Remote',
     level: 'Fresher',
-    desc: 'Design intuitive interfaces and user experiences for web and mobile applications.',
+    type: 'Full-time',
+    desc: 'Design intuitive interfaces, create Figma visual prototypes, and collaborate with engineering teams.',
   },
 ];
 
 export function Jobs() {
   return (
-    <section id="jobs" className="py-32 md:py-44 bg-surface">
-      <div className="container-wide">
-        <div className="max-w-3xl mb-20">
-          <Reveal>
-            <span className="label-mono mb-6 block">IT Fresher Jobs</span>
-          </Reveal>
-          <div className="heading-xl text-ink">
-            <TextReveal text="Find your first" delay={0.1} />
-            <br />
-            <TextReveal text="tech job in India." delay={0.25} />
+    <section id="jobs" className="py-28 md:py-36 bg-slate-950 relative overflow-hidden">
+      <div className="container-wide relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+          <div className="max-w-2xl">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="label-mono text-cyan-400 text-xs">CAREER OPPORTUNITIES</span>
+              </div>
+            </Reveal>
+            <div className="heading-xl text-white">
+              <TextReveal text="IT Fresher Jobs" delay={0.1} />
+              <br />
+              <span className="gradient-text">
+                <TextReveal text="Across India." delay={0.25} />
+              </span>
+            </div>
           </div>
-          <Reveal delay={0.4}>
-            <p className="body-lg max-w-[460px] mt-6">
-              Real-time job listings from top tech companies. Browse, filter and apply directly.
-            </p>
+
+          <Reveal delay={0.3}>
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-mono text-slate-400 bg-slate-900 border border-white/10 px-4 py-2 rounded-full">
+                Real-Time Listings Updated Daily
+              </span>
+            </div>
           </Reveal>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
+        {/* Job Cards Grid */}
+        <div className="grid md:grid-cols-2 gap-6">
           {jobs.map((job, i) => (
             <motion.div
               key={job.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: i * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.08, duration: 0.6, ease: 'easeOut' }}
             >
-              <motion.div
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative bg-card rounded-3xl p-8 md:p-10 cursor-pointer border border-white/[0.08] hover:border-accent/40 transition-colors duration-500 h-full flex flex-col"
-              >
-                {/* Top */}
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="label-mono text-[11px]">{job.dept}</span>
-                    <span className="text-muted/30">·</span>
-                    <span className="label-mono-muted text-[11px] flex items-center gap-1">
-                      <MapPin className="w-3 h-3" />
+              <div className="glass-card rounded-3xl p-8 border border-white/10 hover:border-indigo-500/40 transition-all duration-400 h-full flex flex-col justify-between group">
+                <div>
+                  {/* Top Metadata */}
+                  <div className="flex items-start justify-between mb-4">
+                    <div>
+                      <span className="text-xs font-mono font-semibold text-indigo-400 uppercase tracking-wider block mb-1">
+                        {job.dept}
+                      </span>
+                      <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        {job.title}
+                      </h3>
+                    </div>
+                    <div className="w-10 h-10 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-500 transition-all duration-300">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  {/* Company & Location Badges */}
+                  <div className="flex flex-wrap items-center gap-3 mb-5 text-xs text-slate-400">
+                    <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1 rounded-full border border-white/5">
+                      <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                      {job.company}
+                    </span>
+                    <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1 rounded-full border border-white/5">
+                      <MapPin className="w-3.5 h-3.5 text-cyan-400" />
                       {job.location}
                     </span>
                   </div>
-                  <motion.div
-                    className="w-10 h-10 rounded-full border border-white/[0.1] flex items-center justify-center text-muted group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-all duration-500"
-                    whileHover={{ scale: 1.1 }}
+
+                  {/* Job Description */}
+                  <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                    {job.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Tags & Apply Link */}
+                <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                      {job.level}
+                    </span>
+                    <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                      {job.type}
+                    </span>
+                  </div>
+
+                  <a
+                    href="https://wa.me/917904203916?text=Hi%20Journify,%20I%20am%20interested%20in%20IT%20Fresher%20Job%20opportunities"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-white hover:text-cyan-400 transition-colors flex items-center gap-1"
                   >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </motion.div>
+                    <span>Apply via WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
-
-                {/* Title */}
-                <h3 className="heading-md text-ink mb-3 group-hover:text-accent transition-colors duration-500">
-                  {job.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-sm text-muted leading-relaxed mb-6 flex-1">
-                  {job.desc}
-                </p>
-
-                {/* Bottom */}
-                <div className="flex items-center gap-3 mt-auto">
-                  <span className="text-xs font-medium text-muted bg-surface px-3 py-1.5 rounded-full">{job.level}</span>
-                  <span className="text-xs font-medium text-muted bg-surface px-3 py-1.5 rounded-full">Full-time</span>
-                </div>
-              </motion.div>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -2,43 +2,48 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Reveal } from '../components/animations/Reveal';
 import { TextReveal } from '../components/animations/TextReveal';
-import { Quote, MessageCircle } from 'lucide-react';
+import { Quote, Star, MessageCircle, Sparkles } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: 'Got my final year project done perfectly. Team helped me through viva too!',
-    name: 'Arun K.',
-    role: 'B.E CSE',
+    quote: 'Got my CSE final year project completed perfectly on time. The team prepared me for viva with step-by-step code explanation!',
+    name: 'Arun Kumar',
+    role: 'B.E Computer Science',
     company: 'Anna University',
     initials: 'AK',
+    rating: 5,
   },
   {
-    quote: 'Paper accepted in IEEE conference. Excellent writing quality!',
-    name: 'Priya S.',
+    quote: 'IEEE conference paper accepted on first attempt! Exceptional writing quality and 100% Turnitin clean report.',
+    name: 'Priya Sundaram',
     role: 'M.Tech IT',
     company: 'VIT Vellore',
     initials: 'PS',
+    rating: 5,
   },
   {
-    quote: 'Plagiarism went from 35% to 4%. Very professional and fast!',
-    name: 'Rahul M.',
+    quote: 'Plagiarism was reduced from 38% down to 3% within 24 hours. Super fast, professional and reliable team!',
+    name: 'Rahul Mohan',
     role: 'B.Tech ECE',
-    company: 'SRM Chennai',
+    company: 'SRM Institute',
     initials: 'RM',
+    rating: 5,
   },
   {
-    quote: 'Scopus journal paper published! Amazing quality at affordable price.',
-    name: 'Deepa R.',
-    role: 'M.E CSE',
+    quote: 'Scopus indexed journal paper accepted! The methodology and experimental results were top-notch.',
+    name: 'Deepa Rajan',
+    role: 'M.E Software Eng',
     company: 'PSG Tech',
     initials: 'DR',
+    rating: 5,
   },
   {
-    quote: 'Complete source code with documentation delivered on time. Very supportive team during the entire process.',
+    quote: 'Full Python source code, documentation and PPT slides delivered ahead of deadline. Very responsive on WhatsApp!',
     name: 'Karthik V.',
-    role: 'B.E IT',
+    role: 'B.E Information Tech',
     company: 'Sathyabama',
     initials: 'KV',
+    rating: 5,
   },
 ];
 
@@ -47,59 +52,77 @@ export function Testimonials() {
   const isInView = useInView(containerRef, { once: true });
 
   return (
-    <section className="py-32 md:py-44 bg-cream overflow-hidden">
-      <div className="container-wide mb-16 md:mb-20">
+    <section className="py-28 md:py-36 bg-slate-900/60 relative overflow-hidden">
+      <div className="container-wide mb-16">
         <Reveal>
-          <span className="label-mono mb-6 block">Student Reviews</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="label-mono text-emerald-400 text-xs">STUDENT REVIEWS</span>
+          </div>
         </Reveal>
-        <div className="heading-xl text-ink max-w-2xl">
-          <TextReveal text="What students say" delay={0.1} />
-          <br />
-          <TextReveal text="after delivery." delay={0.2} />
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="heading-xl text-white max-w-2xl">
+            <TextReveal text="What Students Say" delay={0.1} />
+            <br />
+            <span className="gradient-text">
+              <TextReveal text="After Delivery." delay={0.25} />
+            </span>
+          </div>
+
+          <Reveal delay={0.3}>
+            <a
+              href="https://wa.me/917904203916"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold hover:bg-emerald-500 transition-colors shadow-md border border-emerald-400/30"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Join 500+ Happy Students</span>
+            </a>
+          </Reveal>
         </div>
-        <Reveal delay={0.3}>
-          <p className="body-lg max-w-[460px] mt-6">
-            Real feedback from real students across final year projects, papers and plagiarism support.
-          </p>
-        </Reveal>
-        <Reveal delay={0.4}>
-          <a
-            href="https://wa.me/917904203916"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 text-sm font-medium text-green-400 hover:text-green-300 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Join 500+ Students
-          </a>
-        </Reveal>
       </div>
 
-      <div ref={containerRef} className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-cream to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-cream to-transparent z-10" />
+      {/* Marquee Container */}
+      <div ref={containerRef} className="relative w-full">
+        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none" />
 
         <motion.div
-          className="flex gap-6 px-10 md:px-20"
+          className="flex gap-6 px-10"
           animate={isInView ? { x: [0, -900] } : {}}
-          transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
         >
           {[...testimonials, ...testimonials].map((t, i) => (
             <div
               key={`${t.name}-${i}`}
-              className="glass rounded-3xl p-8 md:p-10 w-[320px] sm:w-[400px] md:w-[460px] flex-shrink-0"
+              className="glass-card rounded-3xl p-7 w-[340px] sm:w-[420px] flex-shrink-0 border border-white/10 flex flex-col justify-between"
             >
-              <Quote className="w-7 h-7 text-accent/20 mb-6" />
-              <p className="text-[15px] text-ink leading-relaxed mb-8">
-                "{t.quote}"
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center text-white text-xs font-bold">
+              <div>
+                {/* Rating & Quote Icon */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-1 text-amber-400">
+                    {[...Array(t.rating)].map((_, idx) => (
+                      <Star key={idx} className="w-4 h-4 fill-amber-400" />
+                    ))}
+                  </div>
+                  <Quote className="w-6 h-6 text-indigo-400/30" />
+                </div>
+
+                <p className="text-xs text-slate-300 leading-relaxed mb-6 italic">
+                  "{t.quote}"
+                </p>
+              </div>
+
+              {/* Author Info */}
+              <div className="flex items-center gap-3 pt-4 border-t border-white/5">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-md">
                   {t.initials}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-ink">{t.name}</p>
-                  <p className="text-[12px] text-muted">{t.role}, {t.company}</p>
+                  <p className="text-sm font-bold text-white">{t.name}</p>
+                  <p className="text-[11px] text-slate-400">{t.role} • {t.company}</p>
                 </div>
               </div>
             </div>

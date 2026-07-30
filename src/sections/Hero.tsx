@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowDown, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, ShieldCheck, CheckCircle2, Award } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 import { FloatingCard } from '../components/animations/FloatingCard';
@@ -7,23 +7,36 @@ import { Button } from '../components/ui/Button';
 
 export function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-cream">
-      {/* Gradient orbs */}
-      <div className="absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-accent/[0.12] blur-[150px] animate-gradient-drift pointer-events-none" />
-      <div className="absolute bottom-[-30%] left-[-15%] w-[500px] h-[500px] rounded-full bg-accent/[0.08] blur-[120px] animate-pulse-soft pointer-events-none" />
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-slate-950 pt-28 pb-20 lg:pt-36 lg:pb-32">
+      {/* Radiant ambient glow meshes */}
+      <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-600/15 blur-[140px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none" />
+      <div className="absolute top-[40%] left-[20%] w-[350px] h-[350px] rounded-full bg-purple-600/10 blur-[100px] pointer-events-none" />
 
-      <div className="container-wide w-full pt-36 pb-24 md:pt-44 md:pb-32">
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      <div className="container-wide w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left — 7 columns */}
+          {/* Left Column — Text & CTAs */}
           <div className="lg:col-span-7">
             <Reveal delay={0.1}>
-              <span className="label-mono inline-flex items-center gap-3 mb-10">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                PROJECTS • PAPERS • ACADEMIC SERVICES
-              </span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-8 backdrop-blur-md">
+                <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
+                <span className="text-xs font-mono font-bold tracking-wider text-cyan-300 uppercase">
+                  INDIA'S #1 ACADEMIC & PROJECT PLATFORM
+                </span>
+              </div>
             </Reveal>
 
-            <div className="heading-display mb-10">
+            <div className="heading-display mb-8">
               <TextReveal text="Your Project." delay={0.2} />
               <br />
               <span className="gradient-text">
@@ -31,116 +44,126 @@ export function Hero() {
               </span>
             </div>
 
-            <Reveal delay={0.6}>
-              <p className="body-lg max-w-[500px] mb-12">
-                Complete implementation with source code, documentation and viva support.
-                Trusted by 500+ engineering students across Tamil Nadu and India.
+            <Reveal delay={0.5}>
+              <p className="body-lg max-w-[540px] mb-10 text-slate-300">
+                Complete engineering project implementation with working source code, documentation, IEEE research papers, and viva voce support. Trusted by 500+ students across India.
               </p>
             </Reveal>
 
-            <Reveal delay={0.75}>
+            <Reveal delay={0.65}>
               <div className="flex flex-wrap items-center gap-4">
-                <Button variant="primary" size="lg" href="#services">
+                <Button variant="glow" size="lg" href="#services">
                   Explore Services
                   <ArrowRight className="w-4 h-4" />
                 </Button>
+
                 <a
                   href="https://wa.me/917904203916"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium rounded-full bg-green-600 text-white hover:bg-green-500 transition-colors duration-500"
+                  className="inline-flex items-center gap-2.5 px-8 py-3.5 text-sm font-bold rounded-full bg-emerald-600 text-white hover:bg-emerald-500 shadow-[0_4px_24px_rgba(16,185,129,0.35)] transition-all duration-300 border border-emerald-400/30 group"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp Us
+                  <MessageCircle className="w-5 h-5 text-emerald-100 group-hover:scale-110 transition-transform" />
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </Reveal>
 
-            {/* Scroll indicator */}
-            <Reveal delay={1}>
-              <div className="mt-20 hidden md:flex items-center gap-3">
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <ArrowDown className="w-4 h-4 text-muted" />
-                </motion.div>
-                <span className="label-mono-muted">Scroll to explore</span>
+            {/* Micro feature badges */}
+            <Reveal delay={0.8}>
+              <div className="mt-12 flex flex-wrap items-center gap-6 text-xs text-slate-400">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>No Advance Payment</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-indigo-400" />
+                  <span>Turnitin Safe</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Award className="w-4 h-4 text-cyan-400" />
+                  <span>Full Viva Prep</span>
+                </div>
               </div>
             </Reveal>
           </div>
 
-          {/* Right — 5 columns — Floating Dashboard */}
-          <div className="lg:col-span-5 hidden lg:block relative">
-            {/* Main dashboard card */}
-            <FloatingCard intensity={6} delay={0.5} className="relative z-10">
-              <div className="bg-card rounded-3xl border border-white/[0.08] shadow-[0_20px_80px_rgba(0,0,0,0.5)] p-7">
-                {/* Window chrome */}
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FEBD2E]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-                  <div className="h-5 flex-1 rounded-md bg-surface mx-4" />
+          {/* Right Column — Floating Visual Card */}
+          <div className="lg:col-span-5 relative mt-6 lg:mt-0">
+            <FloatingCard intensity={6} delay={0.4} className="relative z-10">
+              <div className="glass-card rounded-3xl p-7 border border-white/10 shadow-2xl relative overflow-hidden">
+                {/* Accent top glow inside card */}
+                <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+
+                {/* Card header chrome */}
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                  </div>
+                  <span className="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                    Journify Suite v2.5
+                  </span>
                 </div>
 
-                {/* Metrics row */}
-                <div className="grid grid-cols-3 gap-3 mb-5">
-                  {[
-                    { label: 'Projects', val: '500+', delta: 'Delivered' },
-                    { label: 'Papers', val: '200+', delta: 'Published' },
-                    { label: 'Satisfaction', val: '98%', delta: 'Rate' },
-                  ].map((m) => (
-                    <div key={m.label} className="bg-surface rounded-2xl p-4">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-muted mb-1">{m.label}</p>
-                      <p className="text-xl font-bold text-ink">{m.val}</p>
-                      <p className="text-[11px] font-semibold text-green-600">{m.delta}</p>
-                    </div>
-                  ))}
+                {/* Key statistics grid */}
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  <div className="bg-slate-900/80 rounded-2xl p-4 border border-white/5">
+                    <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">Projects Delivered</span>
+                    <span className="text-2xl font-black text-white">500+</span>
+                    <span className="text-[11px] font-medium text-emerald-400 block mt-0.5">100% On-Time</span>
+                  </div>
+                  <div className="bg-slate-900/80 rounded-2xl p-4 border border-white/5">
+                    <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">Papers Published</span>
+                    <span className="text-2xl font-black text-white">200+</span>
+                    <span className="text-[11px] font-medium text-indigo-400 block mt-0.5">IEEE & Scopus</span>
+                  </div>
                 </div>
 
-                {/* Chart */}
-                <div className="bg-surface rounded-2xl p-5 h-32 flex items-end gap-[5px]">
-                  {[35, 55, 40, 70, 50, 85, 60, 90, 45, 80, 65, 95, 70, 88].map((h, i) => (
+                {/* Animated progress bar card */}
+                <div className="bg-slate-900/80 rounded-2xl p-5 border border-white/5 space-y-4">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="text-slate-300">Plagiarism Report</span>
+                    <span className="text-emerald-400 font-mono">3% (Turnitin Clean)</span>
+                  </div>
+
+                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                     <motion.div
-                      key={i}
-                      className="flex-1 rounded-t-md"
-                      style={{ background: i === 13 ? '#A855F7' : 'rgba(168,85,247,0.18)' }}
-                      initial={{ height: 0 }}
-                      whileInView={{ height: `${h}%` }}
+                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: '97%' }}
                       viewport={{ once: true }}
-                      transition={{ delay: 1 + i * 0.04, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ delay: 0.8, duration: 1.2, ease: 'easeOut' }}
                     />
-                  ))}
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                    <span>Source Code: Complete</span>
+                    <span>PPT: Included</span>
+                  </div>
                 </div>
               </div>
             </FloatingCard>
 
-            {/* Floating badge — bottom left */}
-            <FloatingCard intensity={12} delay={0.9} className="absolute -bottom-5 -left-6 z-20">
-              <div className="glass rounded-2xl px-5 py-4 shadow-lg flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-green-500/10 flex items-center justify-center">
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
+            {/* Floating Trust Badge - Bottom Left */}
+            <FloatingCard intensity={12} delay={0.8} className="absolute -bottom-6 -left-6 z-20 hidden sm:block">
+              <div className="glass rounded-2xl p-4 border border-white/10 shadow-xl flex items-center gap-3 bg-slate-900/90">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[13px] font-semibold text-white">Delivered</p>
-                  <p className="text-[11px] text-muted">On time, every time</p>
+                  <p className="text-xs font-bold text-white">Viva Guaranteed</p>
+                  <p className="text-[10px] text-slate-400">Full Preparation & Support</p>
                 </div>
               </div>
             </FloatingCard>
 
-            {/* Floating badge — top right */}
-            <FloatingCard intensity={10} delay={1.1} className="absolute -top-3 -right-3 z-20">
-              <div className="bg-card-dark border border-white/[0.08] rounded-2xl px-5 py-4 shadow-xl text-white">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-white/50 mb-1">Response</p>
-                <p className="text-2xl font-black text-white">2 hrs</p>
-              </div>
-            </FloatingCard>
-
-            {/* Code snippet card */}
-            <FloatingCard intensity={8} delay={1.3} className="absolute top-1/2 -right-12 z-20">
-              <div className="glass-dark rounded-xl px-4 py-3 shadow-xl font-mono text-[11px]">
-                <p className="text-green-400">✓ Plagiarism Free</p>
-                <p className="text-white/70">  <span className="text-accent">100%</span> Original Content</p>
+            {/* Floating Badge - Top Right */}
+            <FloatingCard intensity={10} delay={1.0} className="absolute -top-5 -right-4 z-20 hidden sm:block">
+              <div className="glass rounded-2xl px-4 py-3 border border-indigo-500/30 bg-slate-900/90 shadow-xl">
+                <span className="text-[10px] font-mono text-cyan-300 uppercase block">Response Time</span>
+                <span className="text-xl font-black text-white">&lt; 2 Hours</span>
               </div>
             </FloatingCard>
           </div>

@@ -1,55 +1,66 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Sparkles, ShieldCheck } from 'lucide-react';
 import { TextReveal } from '../components/animations/TextReveal';
 import { Reveal } from '../components/animations/Reveal';
 import { Button } from '../components/ui/Button';
 
 export function FinalCTA() {
   return (
-    <section id="contact" className="relative py-40 md:py-56 bg-black overflow-hidden noise">
-      {/* Accent glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/[0.06] blur-[180px] pointer-events-none" />
+    <section id="contact" className="relative py-32 md:py-44 bg-slate-950 overflow-hidden text-center">
+      {/* Radiant Glow Effect */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-emerald-500/10 blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-indigo-500/15 blur-[140px] pointer-events-none" />
 
-      <div className="container-wide relative z-10 text-center">
+      <div className="container-wide relative z-10">
         <Reveal>
-          <span className="label-mono mb-10 block">Need Help?</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-8 backdrop-blur-md">
+            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <span className="label-mono text-emerald-400 text-xs">GET STARTED TODAY</span>
+          </div>
         </Reveal>
 
-        <div className="heading-display text-white mb-10 max-w-4xl mx-auto">
+        <div className="heading-display text-white mb-8 max-w-4xl mx-auto">
           <TextReveal text="Ready to Get Your" delay={0.1} />
           <br />
-          <span className="gradient-text">
+          <span className="gradient-text-emerald">
             <TextReveal text="Project Done Right?" delay={0.3} />
           </span>
         </div>
 
         <Reveal delay={0.5}>
-          <p className="text-lg text-white/30 max-w-lg mx-auto mb-14 leading-relaxed">
-            Join 500+ students who trusted Journify for their final year projects, research papers and academic success.
+          <p className="text-base text-slate-300 max-w-lg mx-auto mb-10 leading-relaxed">
+            Join 500+ engineering students across India who trusted Journify for their final year projects, research papers, and academic success.
           </p>
         </Reveal>
 
-        <Reveal delay={0.6}>
+        <Reveal delay={0.65}>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-10 py-4 text-base font-semibold rounded-full bg-green-600 text-white hover:bg-green-500 transition-colors duration-500 shadow-[0_0_40px_rgba(34,197,94,0.3)]"
+              className="inline-flex items-center gap-3 px-9 py-4 text-base font-bold rounded-full bg-emerald-600 text-white hover:bg-emerald-500 transition-all duration-300 shadow-[0_4px_30px_rgba(16,185,129,0.4)] border border-emerald-400/30 group"
             >
-              <MessageCircle className="w-5 h-5" />
-              Chat on WhatsApp
+              <MessageCircle className="w-5 h-5 text-emerald-100 group-hover:scale-110 transition-transform" />
+              <span>Chat on WhatsApp</span>
+              <ArrowRight className="w-4 h-4 text-emerald-200 group-hover:translate-x-1 transition-transform" />
             </a>
+
             <Button variant="outline" size="lg" href="#services">
-              View Services
-              <ArrowRight className="w-4 h-4" />
+              View Services & Features
             </Button>
           </div>
         </Reveal>
 
         <Reveal delay={0.8}>
-          <p className="text-sm text-white/20 mt-10">
-            Free consultation · No advance payment · Response within 2 hours
-          </p>
+          <div className="mt-12 inline-flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 bg-slate-900/60 px-6 py-3 rounded-full border border-white/5 backdrop-blur-md">
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" /> Free Consultation
+            </span>
+            <span>•</span>
+            <span className="text-slate-300">No Advance Payment</span>
+            <span>•</span>
+            <span className="text-slate-300">Response within 2 Hours</span>
+          </div>
         </Reveal>
       </div>
     </section>
