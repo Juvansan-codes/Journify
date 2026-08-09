@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, FileCheck2, MessageSquare } from 'lucide-react';
+import { Clock, FileCheck2, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 
