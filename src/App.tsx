@@ -13,11 +13,15 @@ import { SkipLink } from './components/a11y/SkipLink';
 import { MotionProvider } from './components/motion/MotionProvider';
 import { ErrorBoundary } from './components/feedback/ErrorBoundary';
 import { RouteFallback } from './components/feedback/RouteFallback';
+import { AuthProvider } from './context/AuthProvider';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { useLenis } from './hooks/useLenis';
 import { useRouteFocus } from './hooks/useRouteFocus';
 
 const Login = lazy(() => import('./pages/Login').then((m) => ({ default: m.Login })));
 const Register = lazy(() => import('./pages/Register').then((m) => ({ default: m.Register })));
 const Verify2FA = lazy(() => import('./pages/Verify2FA').then((m) => ({ default: m.Verify2FA })));
+const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })));
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
 
 function MainLayout() {
@@ -48,6 +52,14 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify-2fa" element={<Verify2FA />} />
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute>
+              <Account />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
       
@@ -66,7 +78,9 @@ function App() {
       <ThemeProvider>
         <MotionProvider>
           <BrowserRouter>
-            <AppContent />
+            <AuthProvider>
+              <AppContent />
+            </AuthProvider>
           </BrowserRouter>
         </MotionProvider>
       </ThemeProvider>

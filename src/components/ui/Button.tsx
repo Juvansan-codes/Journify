@@ -12,6 +12,7 @@ interface ButtonProps {
   target?: string;
   rel?: string;
   type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
 }
 
 export function Button({
@@ -24,6 +25,7 @@ export function Button({
   target,
   rel,
   type = 'button',
+  disabled = false,
 }: ButtonProps) {
   const base =
     'inline-flex items-center justify-center font-bold rounded-lg border-2 border-black brutal-shadow brutal-hover cursor-pointer select-none relative overflow-hidden transition-all duration-200 uppercase tracking-widest';
@@ -43,10 +45,22 @@ export function Button({
     xl: 'px-10 py-4 text-lg gap-3',
   };
 
-  const cls = `${base} ${variants[variant] || variants.primary} ${sizes[size]} ${className}`;
+  // Disabled buttons keep their border but drop the shadow-shift affordance, so
+  // the control does not look pressable while it is inert.
+  const disabledCls = disabled
+    ? 'opacity-60 cursor-not-allowed pointer-events-none shadow-none'
+    : '';
+
+  const cls = `${base} ${variants[variant] || variants.primary} ${sizes[size]} ${disabledCls} ${className}`;
 
   const inner = (
-    <button type={type} className={cls} onClick={onClick}>
+    <button
+      type={type}
+      className={cls}
+      onClick={onClick}
+      disabled={disabled}
+      aria-busy={disabled || undefined}
+    >
       <span className="relative z-10 flex items-center gap-2">
         {children}
       </span>

@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
+import { Menu, X, MessageCircle, Sparkles, UserRound } from 'lucide-react';
+import { useAuth } from '../../context/auth-context';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
@@ -20,6 +21,7 @@ const MENU_ID = 'mobile-navigation';
 
 export function Navbar() {
   const { isScrolled, progress } = useScrollProgress();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
@@ -110,10 +112,17 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <ThemeToggle />
               <Link
-                to="/login"
+                to={user ? '/account' : '/login'}
                 className="hidden sm:inline-flex items-center gap-2 px-6 py-3 border-2 border-black bg-white text-black text-sm font-black uppercase brutal-shadow hover:bg-accent-yellow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
               >
-                Login
+                {user ? (
+                  <>
+                    <UserRound aria-hidden="true" className="w-5 h-5" />
+                    <span>Account</span>
+                  </>
+                ) : (
+                  'Login'
+                )}
               </Link>
               <a
                 href="https://wa.me/917904203916"
@@ -184,11 +193,18 @@ export function Navbar() {
                 className="w-full flex gap-4 mt-4"
               >
                 <Link
-                  to="/login"
+                  to={user ? '/account' : '/login'}
                   onClick={closeMenu}
-                  className="flex-1 py-5 bg-white border-2 border-black text-black font-black uppercase text-xl text-center flex items-center justify-center brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                  className="flex-1 py-5 bg-white border-2 border-black text-black font-black uppercase text-xl text-center flex items-center justify-center gap-3 brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
                 >
-                  Login
+                  {user ? (
+                    <>
+                      <UserRound aria-hidden="true" className="w-6 h-6" />
+                      Account
+                    </>
+                  ) : (
+                    'Login'
+                  )}
                 </Link>
               </motion.div>
 

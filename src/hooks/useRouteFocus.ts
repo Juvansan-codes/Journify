@@ -25,6 +25,24 @@ export function useRouteFocus(mainRef: React.RefObject<HTMLElement | null>) {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    mainRef.current?.focus({ preventScroll: true });
+
+    /*
+     * Only claim focus if the incoming page has not already placed it.
+     *
+     * Effects run child-first, so a page that focuses its own field on mount
+     * (the OTP form, for example) has already done so by the time this runs —
+     * blindly focusing <main> here would yank the caret straight back out.
+     * Focus already sitting inside <main> means the route made a deliberate
+     * choice, so it is left alone; anything else (typically the nav link that
+     * was just clicked, which lives in the header) means nobody claimed it and
+     * <main> is the right landing spot.
+     */
+    const main = mainRef.current;
+    if (!main) return;
+
+    const active = document.activeElement;
+    if (!active || !main.contains(active)) {
+      main.focus({ preventScroll: true });
+    }
   }, [pathname, hash, mainRef]);
 }
