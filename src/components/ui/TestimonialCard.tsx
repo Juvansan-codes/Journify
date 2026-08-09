@@ -23,9 +23,9 @@ export function TestimonialCard({ quote, name, role, company, initials, index }:
         duration: 0.5,
         delay: index * 0.1,
       }}
-      className={`${bgColor} border-4 border-black brutal-shadow p-8 md:p-10 min-w-[320px] md:min-w-[400px] flex-shrink-0 relative group brutal-hover`}
+      className={`${bgColor} rounded-xl border-2 border-black brutal-shadow p-8 md:p-10 min-w-[320px] md:min-w-[400px] flex-shrink-0 relative group brutal-hover`}
     >
-      <div className="absolute -top-6 -left-6 bg-black text-white p-3 border-4 border-black brutal-shadow z-10">
+      <div className="absolute -top-6 -left-6 bg-black text-white p-3 rounded-xl border-2 border-black brutal-shadow z-10">
         <Quote className="w-8 h-8" />
       </div>
       

@@ -57,7 +57,7 @@ export function Register() {
   return (
     <AuthLayout title="Create Account" subtitle="JOIN THE ELITE">
       {errorMsg && (
-        <div className="mb-4 bg-accent-pink border-4 border-black p-3 text-black font-black uppercase text-sm">
+        <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
           {errorMsg}
         </div>
       )}
@@ -71,7 +71,7 @@ export function Register() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-white border-4 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
             placeholder="John Doe"
           />
         </div>
@@ -85,7 +85,7 @@ export function Register() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white border-4 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
             placeholder="you@example.com"
           />
         </div>
@@ -99,7 +99,7 @@ export function Register() {
             required
             value={password}
             onChange={handlePasswordChange}
-            className="w-full bg-white border-4 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
             placeholder="••••••••"
           />
           {/* Password Strength Meter */}
@@ -126,10 +126,10 @@ export function Register() {
 
         {/* Brutalist CAPTCHA */}
         <div 
-          className="flex items-center gap-4 p-4 bg-gray-50 border-4 border-black cursor-pointer group"
+          className="flex items-center gap-4 p-4 bg-gray-50 border-2 border-black cursor-pointer group"
           onClick={() => setIsBotChecked(!isBotChecked)}
         >
-          <div className={`w-8 h-8 border-4 border-black flex items-center justify-center transition-colors ${isBotChecked ? 'bg-green-400' : 'bg-white group-hover:bg-gray-200'}`}>
+          <div className={`w-8 h-8 border-2 border-black flex items-center justify-center transition-colors ${isBotChecked ? 'bg-green-400' : 'bg-white group-hover:bg-gray-200'}`}>
             {isBotChecked && (
               <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="4" d="M5 13l4 4L19 7"></path>
@@ -150,7 +150,7 @@ export function Register() {
 
       <div className="my-6 relative flex items-center justify-center">
         <div className="absolute inset-x-0 h-1 bg-black"></div>
-        <span className="relative bg-white px-4 text-sm font-black uppercase border-4 border-black">
+        <span className="relative bg-white px-4 text-sm font-black uppercase border-2 border-black">
           Or
         </span>
       </div>

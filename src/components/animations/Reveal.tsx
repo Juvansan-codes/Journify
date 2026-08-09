@@ -45,7 +45,7 @@ export function Reveal({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: '-100px' }}
+      viewport={{ once, margin: '0px' }}
       variants={getVariants(direction, distance, scale)}
       transition={{
         duration,

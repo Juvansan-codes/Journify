@@ -16,7 +16,7 @@ export function Stats() {
         <Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8">
             {stats.map((stat, i) => (
-              <div key={stat.label} className={`${bgColors[i % bgColors.length]} p-8 border-4 border-white brutal-shadow text-center hover:-translate-y-2 hover:translate-x-2 transition-transform`}>
+              <div key={stat.label} className={`${bgColors[i % bgColors.length]} p-8 border-2 border-white brutal-shadow text-center hover:-translate-y-2 hover:translate-x-2 transition-transform`}>
                 <StatCounter
                   value={stat.value}
                   suffix={stat.suffix}

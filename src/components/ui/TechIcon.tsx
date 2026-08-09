@@ -22,7 +22,7 @@ export function TechIcon({ name, index }: TechIconProps) {
       className="group flex flex-col items-center gap-4 cursor-pointer"
     >
       <div
-        className={`w-20 h-20 md:w-24 md:h-24 flex items-center justify-center border-4 border-black brutal-shadow ${bgColor} transition-transform group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none`}
+        className={`w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-xl border-2 border-black brutal-shadow ${bgColor} transition-transform group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none`}
       >
         <span className="text-3xl md:text-4xl font-black text-black uppercase">
           {name.slice(0, 2).toUpperCase()}

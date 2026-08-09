@@ -31,18 +31,18 @@ export function SecurityTrust() {
   ];
 
   return (
-    <section className="py-20 bg-white border-b-8 border-black relative overflow-hidden">
+    <section className="py-20 bg-white border-b-[6px] border-black relative overflow-hidden">
       {/* Background Pattern */}
       <div
-        className="absolute inset-0 opacity-50 pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000)',
+            'linear-gradient(45deg, #64748B 25%, transparent 25%, transparent 75%, #64748B 75%, #64748B), linear-gradient(45deg, #64748B 25%, transparent 25%, transparent 75%, #64748B 75%, #64748B)',
           backgroundSize: '20px 20px',
           backgroundPosition: '0 0, 10px 10px',
         }}
       />
-      <div className="absolute inset-0 bg-white/90" />
+      <div className="absolute inset-0 bg-white/95" />
 
       <div className="container-narrow relative z-10">
         <SectionHeading
@@ -54,8 +54,8 @@ export function SecurityTrust() {
         <div className="mt-16 grid md:grid-cols-2 gap-8">
           {features.map((feature, idx) => (
             <Reveal key={idx} delay={idx * 0.1}>
-              <div className={`p-8 border-4 border-black brutal-shadow-sm ${feature.color} hover:-translate-y-2 hover:shadow-[8px_8px_0_0_#000] transition-all duration-300`}>
-                <div className="w-16 h-16 bg-white border-4 border-black flex items-center justify-center mb-6 brutal-shadow-sm">
+              <div className={`p-8 rounded-xl border-2 border-black brutal-shadow-sm ${feature.color} hover:-translate-y-2 hover:shadow-[2px_2px_0_0_#000] transition-all duration-300`}>
+                <div className="w-16 h-16 bg-white border-2 border-black flex items-center justify-center mb-6 brutal-shadow-sm">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-black uppercase text-black mb-3">
@@ -70,7 +70,7 @@ export function SecurityTrust() {
         </div>
 
         <Reveal delay={0.5}>
-          <div className="mt-12 bg-black text-white p-6 border-4 border-black text-center brutal-shadow">
+          <div className="mt-12 bg-black text-white p-6 border-2 border-black text-center brutal-shadow">
             <p className="font-mono font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-3">
               <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
               All Systems Operational & Secured

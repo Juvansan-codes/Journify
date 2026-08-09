@@ -39,7 +39,7 @@ export function FeatureItem({ icon, title, description, index }: FeatureItemProp
       }}
       className="flex items-start gap-5 group"
     >
-      <div className={`w-14 h-14 ${bgColor} border-4 border-black flex items-center justify-center text-black flex-shrink-0 brutal-shadow group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all duration-300`}>
+      <div className={`w-14 h-14 ${bgColor} border-2 border-black flex items-center justify-center text-black flex-shrink-0 brutal-shadow group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all duration-300`}>
         {featureIconMap[icon] || <Zap className="w-6 h-6" />}
       </div>
       <div>

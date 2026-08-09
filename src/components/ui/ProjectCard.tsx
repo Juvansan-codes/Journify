@@ -21,7 +21,7 @@ export function ProjectCard({ title, category, description, gradient, index }: P
       }}
       className="group cursor-pointer brutal-card brutal-hover p-4"
     >
-      <div className="relative overflow-hidden border-4 border-black aspect-[4/3] mb-5 bg-white">
+      <div className="relative overflow-hidden border-2 border-black aspect-[4/3] mb-5 bg-white">
         <motion.div
           className="absolute inset-0"
           style={{ background: gradient }}
@@ -38,7 +38,7 @@ export function ProjectCard({ title, category, description, gradient, index }: P
         />
         {/* Floating brutal blocks */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-3/4 h-1/2 bg-white border-4 border-black brutal-shadow p-4">
+          <div className="w-3/4 h-1/2 bg-white rounded-xl border-2 border-black brutal-shadow p-4">
             <div className="w-1/3 h-3 bg-black mb-4" />
             <div className="w-2/3 h-3 bg-black mb-3" />
             <div className="w-1/2 h-3 bg-black" />
@@ -46,7 +46,7 @@ export function ProjectCard({ title, category, description, gradient, index }: P
         </div>
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-black/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="inline-flex items-center gap-2 text-black text-sm font-black uppercase bg-accent-yellow border-4 border-black px-6 py-3 brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+          <span className="inline-flex items-center gap-2 text-black text-sm font-black uppercase bg-accent-yellow border-2 border-black px-6 py-3 brutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
             View Case Study
             <ArrowUpRight className="w-5 h-5" />
           </span>

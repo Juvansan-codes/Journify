@@ -21,9 +21,9 @@ export function AIMatch() {
       <div className="container-wide relative z-10">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
           {/* Left Text Description */}
-          <div className="lg:col-span-6 bg-black/80 p-6 border-4 border-white brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0">
+          <div className="lg:col-span-6 bg-black/80 p-6 border-2 border-white brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0">
             <Reveal>
-              <div className="inline-flex items-center gap-3 px-5 py-2 bg-accent-cyan text-black border-4 border-white brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+              <div className="inline-flex items-center gap-3 px-5 py-2 bg-accent-cyan text-black border-2 border-white brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
                 <Cpu className="w-5 h-5" />
                 <span>SMART RECRUITMENT ENGINE</span>
               </div>
@@ -59,7 +59,7 @@ export function AIMatch() {
             </Reveal>
 
             <Reveal delay={0.6}>
-              <a href="https://journify.tech/match" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-accent-yellow text-black border-4 border-white brutal-shadow hover:bg-white hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all font-black uppercase text-lg">
+              <a href="https://journify.tech/match" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-accent-yellow text-black border-2 border-white brutal-shadow hover:bg-white hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all font-black uppercase text-lg">
                 Try AI Job Match
                 <ArrowRight className="w-6 h-6" />
               </a>
@@ -69,11 +69,11 @@ export function AIMatch() {
           {/* Right Floating AI Visual Dashboard */}
           <div className="lg:col-span-6 relative mt-12 lg:mt-0">
             <FloatingCard intensity={4} delay={0.4}>
-              <div className="bg-black p-8 border-4 border-white brutal-shadow relative overflow-hidden">
+              <div className="bg-black p-8 border-2 border-white brutal-shadow relative overflow-hidden">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8 pb-6 border-b-4 border-white">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-accent-pink border-4 border-white flex items-center justify-center text-black brutal-shadow-sm flex-shrink-0">
+                    <div className="w-12 h-12 bg-accent-pink border-2 border-white flex items-center justify-center text-black brutal-shadow-sm flex-shrink-0">
                       <Target className="w-6 h-6" />
                     </div>
                     <div>
@@ -82,20 +82,20 @@ export function AIMatch() {
                     </div>
                   </div>
 
-                  <span className="hidden sm:flex text-xs font-black uppercase text-black bg-accent-yellow px-3 py-2 border-4 border-white items-center gap-2 brutal-shadow-sm">
+                  <span className="hidden sm:flex text-xs font-black uppercase text-black bg-accent-yellow px-3 py-2 border-2 border-white items-center gap-2 brutal-shadow-sm">
                     <Zap className="w-4 h-4" /> Ready
                   </span>
                 </div>
 
                 {/* Score Box */}
-                <div className="bg-white text-black p-6 border-4 border-black mb-6 brutal-shadow-sm">
+                <div className="bg-white text-black p-6 border-2 border-black mb-6 brutal-shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-sm font-black uppercase tracking-wider">Compatibility Score</span>
                     <span className="text-xs font-black uppercase bg-accent-cyan border-2 border-black px-3 py-1">Top 5% Match</span>
                   </div>
                   
                   {/* Score Bar */}
-                  <div className="w-full h-8 bg-black border-4 border-black overflow-hidden mb-4 relative">
+                  <div className="w-full h-8 bg-black border-2 border-black overflow-hidden mb-4 relative">
                     <motion.div
                       className="h-full bg-accent-pink border-r-4 border-black"
                       initial={{ width: 0 }}
@@ -125,7 +125,7 @@ export function AIMatch() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 1.0 + i * 0.08, duration: 0.4 }}
-                      className="flex items-center gap-4 p-4 bg-black border-4 border-white brutal-shadow-sm"
+                      className="flex items-center gap-4 p-4 bg-black border-2 border-white brutal-shadow-sm"
                     >
                       <div className="w-8 h-8 bg-accent-cyan border-2 border-white flex items-center justify-center flex-shrink-0">
                         <CheckCircle2 className="w-5 h-5 text-black" />

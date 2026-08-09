@@ -43,12 +43,12 @@ export function Process() {
   const bgColors = ['bg-accent-cyan', 'bg-accent-yellow', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section className="py-28 md:py-36 bg-accent-yellow border-b-8 border-black relative overflow-hidden">
+    <section className="py-28 md:py-36 bg-accent-yellow border-b-[6px] border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
         {/* Header */}
-        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
+        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 rounded-xl border-2 border-black brutal-shadow">
           <Reveal>
-            <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+            <div className="inline-flex items-center gap-3 px-5 py-2 rounded-lg border-2 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
               <Sparkles className="w-5 h-5 text-black" />
               <span>HOW IT WORKS</span>
             </div>
@@ -57,7 +57,7 @@ export function Process() {
           <div className="heading-xl text-black mb-8 uppercase">
             <TextReveal text="Simple 4-Step" delay={0.1} />
             <br />
-            <span className="bg-accent-cyan px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
+            <span className="bg-accent-cyan px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="Delivery Process." delay={0.25} />
             </span>
           </div>
@@ -88,14 +88,14 @@ export function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className={`bg-white border-4 border-black brutal-shadow p-8 flex flex-col justify-between group hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000] transition-all`}
+                className={`bg-white rounded-xl border-2 border-black brutal-shadow p-8 flex flex-col justify-between group hover:-translate-y-2 hover:translate-x-2 hover:shadow-[2px_2px_0_0_#000] transition-all`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-8">
                     <span className="text-4xl font-black font-mono text-black group-hover:text-accent-pink transition-colors">
                       {step.num}
                     </span>
-                    <div className={`w-14 h-14 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center brutal-shadow-sm`}>
+                    <div className={`w-14 h-14 ${bgColors[i % bgColors.length]} border-2 border-black flex items-center justify-center brutal-shadow-sm`}>
                       {step.icon}
                     </div>
                   </div>
