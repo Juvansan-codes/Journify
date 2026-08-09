@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { useMotionValue, type MotionValue } from 'framer-motion';
+import {
+  getScrolledServerSnapshot,
+  getScrolledSnapshot,
+  subscribeToProgress,
+  subscribeToScrolled,
+} from '../lib/scroll-store';
 
-export function useScrollProgress() {
-  const [progress, setProgress] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
+interface ScrollProgress {
+  /** True once the page has scrolled past the navbar threshold. */
+  isScrolled: boolean;
+  /**
+   * Document scroll completion in the 0–1 range, as a `MotionValue`.
+   *
+   * Returning a MotionValue rather than a number is deliberate: Framer reads
+   * it outside the React render cycle, so the progress bar animates at 60fps
+   * without scheduling a single re-render.
+   */
+  progress: MotionValue<number>;
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = docHeight > 0 ? scrollTop / docHeight : 0;
-      setProgress(scrollPercent);
-      setIsScrolled(scrollTop > 50);
-    };
+export function useScrollProgress(): ScrollProgress {
+  const isScrolled = useSyncExternalStore(
+    subscribeToScrolled,
+    getScrolledSnapshot,
+    getScrolledServerSnapshot,
+  );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const progress = useMotionValue(0);
 
-  return { progress, isScrolled };
+  useEffect(() => subscribeToProgress((value) => progress.set(value)), [progress]);
+
+  return { isScrolled, progress };
 }
