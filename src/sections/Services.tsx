@@ -55,9 +55,9 @@ export function Services() {
   const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white', 'bg-accent-yellow'];
   
   return (
-    <section id="services" className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
+    <section id="services" className="py-28 md:py-36 bg-white border-b-[6px] border-black relative overflow-hidden">
       {/* Brutalist Grid pattern */}
-      <div className="absolute inset-0 opacity-100 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 2px, transparent 2px)', backgroundSize: '32px 32px' }} />
+      <div className="absolute inset-0 opacity-100 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
 
       <div className="container-wide relative z-10">
         <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">

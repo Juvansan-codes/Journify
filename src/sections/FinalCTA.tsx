@@ -4,8 +4,8 @@ import { Reveal } from '../components/animations/Reveal';
 
 export function FinalCTA() {
   return (
-    <section id="contact" className="relative py-32 md:py-44 bg-accent-pink overflow-hidden text-center text-black border-b-8 border-black">
-      <div className="absolute inset-0 opacity-100 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#000 2px, transparent 2px), linear-gradient(90deg, #000 2px, transparent 2px)', backgroundSize: '100px 100px' }} />
+    <section id="contact" className="relative py-32 md:py-44 bg-accent-pink overflow-hidden text-center text-black border-b-[6px] border-black">
+      <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#0F172A 1px, transparent 1px), linear-gradient(90deg, #0F172A 1px, transparent 1px)', backgroundSize: '100px 100px' }} />
 
       <div className="container-wide relative z-10">
         <div className="bg-white border-4 border-black brutal-shadow max-w-5xl mx-auto p-8 md:p-20">

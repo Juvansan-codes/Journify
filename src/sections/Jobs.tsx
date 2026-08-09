@@ -44,9 +44,9 @@ const jobs = [
 
 export function Jobs() {
   return (
-    <section id="jobs" className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
+    <section id="jobs" className="py-28 md:py-36 bg-white border-b-[6px] border-black relative overflow-hidden">
       {/* Harsh background stripes */}
-      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 12px)' }} />
+      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #94A3B8 0, #94A3B8 1px, transparent 1px, transparent 12px)' }} />
 
       <div className="container-wide relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 bg-white border-4 border-black brutal-shadow p-6 md:p-12">

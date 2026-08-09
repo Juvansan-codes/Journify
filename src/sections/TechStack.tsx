@@ -22,7 +22,7 @@ export function TechStack() {
   const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section className="py-28 md:py-36 bg-accent-cyan border-b-8 border-black relative overflow-hidden">
+    <section className="py-28 md:py-36 bg-accent-cyan border-b-[6px] border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
         <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
           <Reveal>

@@ -40,9 +40,9 @@ export function WhyJournify() {
   const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
+    <section className="py-28 md:py-36 bg-white border-b-[6px] border-black relative overflow-hidden">
       {/* Brutalist lines background */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(0deg, #000 0, #000 4px, transparent 4px, transparent 40px)' }} />
+      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(0deg, #94A3B8 0, #94A3B8 2px, transparent 2px, transparent 40px)' }} />
       
       <div className="container-wide relative z-10">
         {/* Header */}
