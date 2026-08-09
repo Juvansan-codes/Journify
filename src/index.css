@@ -3,10 +3,11 @@
 
 @theme {
   /* Neo-Brutalist Theme: Professional High Contrast */
-  --color-bg: #F9FAFB;
-  --color-bg-alt: #F1F5F9;
-  --color-black: #0F172A;
-  --color-ink: #0F172A;
+  --color-bg: var(--theme-bg);
+  --color-bg-alt: var(--theme-bg-alt);
+  --color-black: var(--theme-black);
+  --color-white: var(--theme-white);
+  --color-ink: var(--theme-ink);
   
   --color-accent-yellow: #3B82F6;
   --color-accent-cyan: #10B981;
@@ -15,6 +16,24 @@
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --theme-bg: #F9FAFB;
+  --theme-bg-alt: #F1F5F9;
+  --theme-black: #0F172A;
+  --theme-white: #FFFFFF;
+  --theme-ink: #0F172A;
+  --theme-dots: #E2E8F0;
+}
+
+html.dark {
+  --theme-bg: #0F172A;
+  --theme-bg-alt: #0B1120;
+  --theme-black: #FFFFFF;
+  --theme-white: #1E293B;
+  --theme-ink: #F8FAFC;
+  --theme-dots: #334155;
 }
 
 /* ── Base Reset & Smooth Scroll ── */
@@ -30,9 +49,10 @@ body {
   color: var(--color-ink);
   line-height: 1.6;
   overflow-x: hidden;
-  /* Subtle professional dots pattern - lighter */
-  background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+  /* Subtle professional dots pattern - dynamic */
+  background-image: radial-gradient(var(--theme-dots) 1px, transparent 1px);
   background-size: 32px 32px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {

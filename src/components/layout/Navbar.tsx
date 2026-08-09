@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -64,6 +65,7 @@ export function Navbar() {
 
             {/* Right Action buttons */}
             <div className="flex items-center gap-3">
+              <ThemeToggle />
               <Link
                 to="/login"
                 className="hidden sm:inline-flex items-center gap-2 px-6 py-3 border-2 border-black bg-white text-black text-sm font-black uppercase brutal-shadow hover:bg-accent-yellow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"

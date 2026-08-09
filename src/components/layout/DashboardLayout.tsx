@@ -8,6 +8,7 @@ import {
   Menu,
   X
 } from 'lucide-react';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 
 export function DashboardLayout() {
@@ -35,12 +36,15 @@ export function DashboardLayout() {
           </div>
           <span className="font-black tracking-widest uppercase">Journify</span>
         </div>
-        <button 
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 rounded-md border-2 border-black bg-white brutal-shadow-sm"
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <button 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-md border-2 border-black bg-white brutal-shadow-sm"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6 text-black" /> : <Menu className="w-6 h-6 text-black" />}
+          </button>
+        </div>
       </div>
 
       {/* Sidebar */}
@@ -79,7 +83,11 @@ export function DashboardLayout() {
           ))}
         </nav>
 
-        <div className="p-6 border-t-2 border-black">
+        <div className="p-6 border-t-2 border-black flex flex-col gap-4">
+          <div className="hidden md:flex justify-between items-center w-full">
+            <span className="font-bold text-sm tracking-widest uppercase">Theme</span>
+            <ThemeToggle />
+          </div>
           <button
             onClick={handleLogout}
             className="flex items-center gap-3 px-4 py-3 w-full rounded-lg border-2 border-transparent hover:border-black hover:bg-accent-pink font-bold uppercase text-sm tracking-widest transition-all text-gray-600 hover:text-black brutal-hover-sm"
