@@ -40,7 +40,12 @@ html.dark {
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
+  /*
+    `scroll-behavior: smooth` is intentionally absent: Lenis already animates
+    the scroll position, and having both run at once produced a fight between
+    the native scroller and the rAF loop on anchor jumps. Reduced-motion users
+    get native instant scrolling instead (see the media query below).
+  */
 }
 
 body {
@@ -58,6 +63,41 @@ body {
 ::selection {
   background-color: var(--color-accent-yellow);
   color: var(--color-black);
+}
+
+/* ── Focus Visibility ──
+   Every interactive element gets a high-contrast focus ring that matches the
+   brutalist language. Previously several inputs used `focus:outline-none`
+   with no replacement, leaving keyboard users with no visible caret at all
+   (WCAG 2.4.7). `:focus-visible` keeps the ring off for mouse clicks. */
+:focus-visible {
+  outline: 4px solid var(--color-accent-pink);
+  outline-offset: 3px;
+}
+
+/* ── Skip Link ──
+   Off-screen until focused, then pinned to the top-left as the first stop in
+   the tab order (WCAG 2.4.1). */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 1rem 1.5rem;
+  background-color: var(--color-accent-yellow);
+  color: var(--color-black);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 4px solid var(--color-black);
+  box-shadow: 6px 6px 0 0 var(--color-black);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-offset: 6px;
 }
 
 /* ── Scrollbar ── */
@@ -187,6 +227,45 @@ body {
 }
 
 .animate-marquee { animation: marquee 20s linear infinite; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.animate-pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+
+/* ── Reduced Motion ──
+   Backstop for everything Framer Motion does not own: CSS keyframes, hover
+   transforms and the marquee. Framer components are handled by MotionProvider
+   (`reducedMotion="user"`), and Lenis is skipped entirely in useLenis, so the
+   three animation systems on this site all honour the same OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .animate-marquee,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+
+  /* Keep the shadow shift (a useful affordance) but drop the movement. */
+  .brutal-hover:hover,
+  .brutal-hover-sm:hover,
+  .brutal-card:hover {
+    transform: none !important;
+  }
+}
 
 /* ── Hide scrollbar helper ── */
 .scrollbar-hide {
