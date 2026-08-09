@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Excluded directories and files
+docs/
+docs
+.claude/
+claude/
+CLAUDE.md
+claude*
+
