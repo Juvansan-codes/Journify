@@ -46,9 +46,9 @@ export function WhyJournify() {
       
       <div className="container-wide relative z-10">
         {/* Header */}
-        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
+        <div className="max-w-4xl mb-16 md:mb-24 bg-white p-6 md:p-12 rounded-xl border-2 border-black brutal-shadow">
           <Reveal>
-            <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-yellow text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+            <div className="inline-flex items-center gap-3 px-5 py-2 rounded-lg border-2 border-black bg-accent-yellow text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
               <Sparkles className="w-5 h-5 text-black" />
               <span>WHY CHOOSE US</span>
             </div>
@@ -57,7 +57,7 @@ export function WhyJournify() {
           <div className="heading-xl text-black uppercase">
             <TextReveal text="Why 500+ Students" delay={0.1} />
             <br />
-            <span className="bg-accent-pink px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
+            <span className="bg-accent-pink px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="Trust Journify." delay={0.25} />
             </span>
           </div>
@@ -72,9 +72,9 @@ export function WhyJournify() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.07, duration: 0.5, ease: 'easeOut' }}
-              className="bg-white p-8 border-4 border-black brutal-shadow hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000] transition-all group flex flex-col"
+              className="bg-white p-8 rounded-xl border-2 border-black brutal-shadow hover:-translate-y-2 hover:translate-x-2 hover:shadow-[2px_2px_0_0_#000] transition-all group flex flex-col"
             >
-              <div className={`w-16 h-16 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center mb-8 brutal-shadow-sm flex-shrink-0`}>
+              <div className={`w-16 h-16 ${bgColors[i % bgColors.length]} border-2 border-black flex items-center justify-center mb-8 brutal-shadow-sm flex-shrink-0`}>
                 {f.icon}
               </div>
 

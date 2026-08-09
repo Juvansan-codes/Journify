@@ -10,7 +10,7 @@ export function StatCounter({ value, suffix, label }: StatCounterProps) {
   const { ref, display } = useCountUp({ end: value, suffix, duration: 2500 });
 
   return (
-    <div ref={ref} className="text-center md:text-left bg-white border-4 border-black brutal-shadow p-6">
+    <div ref={ref} className="text-center md:text-left bg-white rounded-xl border-2 border-black brutal-shadow p-6">
       <div className="heading-xl text-black tracking-tighter">
         {display}
       </div>

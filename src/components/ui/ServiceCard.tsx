@@ -34,10 +34,10 @@ export function ServiceCard({ icon, title, description, index }: ServiceCardProp
     >
       <div className={`group relative brutal-card brutal-hover p-8 md:p-10 cursor-pointer h-full ${bgColor} flex flex-col`}>
         <div className="flex items-start justify-between mb-8">
-          <div className="w-16 h-16 bg-white border-4 border-black brutal-shadow flex items-center justify-center text-black">
+          <div className="w-16 h-16 bg-white rounded-xl border-2 border-black brutal-shadow flex items-center justify-center text-black">
             {iconMap[icon] || <Globe className="w-8 h-8" />}
           </div>
-          <div className="w-12 h-12 bg-black text-white flex items-center justify-center border-4 border-black brutal-shadow group-hover:bg-white group-hover:text-black transition-colors">
+          <div className="w-12 h-12 bg-black text-white flex items-center justify-center rounded-xl border-2 border-black brutal-shadow group-hover:bg-white group-hover:text-black transition-colors">
             <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </div>
         </div>

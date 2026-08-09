@@ -36,10 +36,10 @@ export function Projects() {
   return (
     <section id="faq" className="py-28 md:py-36 bg-accent-cyan border-b-[6px] border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-16 bg-white border-4 border-black brutal-shadow p-6 md:p-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-16 bg-white rounded-xl border-2 border-black brutal-shadow p-6 md:p-12">
           <div className="max-w-3xl">
             <Reveal>
-              <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-lg border-2 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
                 <HelpCircle className="w-5 h-5 text-black" />
                 <span>FREQUENTLY ASKED QUESTIONS</span>
               </div>
@@ -47,7 +47,7 @@ export function Projects() {
             <div className="heading-xl text-black uppercase">
               <TextReveal text="Have Questions?" delay={0.1} />
               <br />
-              <span className="bg-accent-yellow px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
+              <span className="bg-accent-yellow px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
                 <TextReveal text="We Have Answers." delay={0.25} />
               </span>
             </div>
@@ -58,7 +58,7 @@ export function Projects() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-5 bg-black text-white text-base font-black uppercase border-4 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-5 bg-black text-white text-base font-black uppercase rounded-xl border-2 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
             >
               <MessageCircle className="w-6 h-6" />
               <span>Ask on WhatsApp</span>
@@ -76,10 +76,10 @@ export function Projects() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.06, duration: 0.5 }}
             >
-              <div className={`bg-white border-4 border-black brutal-shadow p-8 h-full flex flex-col justify-between hover:-translate-y-2 hover:translate-x-2 hover:shadow-[4px_4px_0_0_#000] transition-all`}>
+              <div className={`bg-white rounded-xl border-2 border-black brutal-shadow p-8 h-full flex flex-col justify-between hover:-translate-y-2 hover:translate-x-2 hover:shadow-[2px_2px_0_0_#000] transition-all`}>
                 <div>
                   <div className="flex items-start gap-4 mb-6">
-                    <span className={`w-14 h-14 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center text-xl font-black text-black brutal-shadow-sm flex-shrink-0`}>
+                    <span className={`w-14 h-14 ${bgColors[i % bgColors.length]} border-2 border-black flex items-center justify-center text-xl font-black text-black brutal-shadow-sm flex-shrink-0`}>
                       0{i + 1}
                     </span>
                     <h3 className="text-xl font-black text-black uppercase leading-tight pt-2">

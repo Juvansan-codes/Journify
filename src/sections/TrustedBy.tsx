@@ -14,10 +14,10 @@ export function TrustedBy() {
     <section className="py-12 border-b-8 border-black bg-white relative overflow-hidden">
       <Reveal>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-          <div className="w-12 h-12 bg-accent-cyan border-4 border-black flex items-center justify-center brutal-shadow-sm">
+          <div className="w-12 h-12 bg-accent-cyan border-2 border-black flex items-center justify-center brutal-shadow-sm">
             <GraduationCap className="w-6 h-6 text-black" />
           </div>
-          <p className="text-center text-black font-black uppercase tracking-widest text-sm bg-accent-pink border-4 border-black px-6 py-3 brutal-shadow-sm">
+          <p className="text-center text-black font-black uppercase tracking-widest text-sm bg-accent-pink border-2 border-black px-6 py-3 brutal-shadow-sm">
             TRUSTED BY STUDENTS ACROSS TOP UNIVERSITIES
           </p>
         </div>
@@ -28,7 +28,7 @@ export function TrustedBy() {
           {universities.map((uni, i) => (
             <div
               key={`${uni}-${i}`}
-              className={`flex items-center gap-3 px-6 py-3 border-4 border-black font-black text-black uppercase whitespace-nowrap select-none flex-shrink-0 brutal-shadow-sm ${bgColors[i % bgColors.length]} hover:-translate-y-1 hover:translate-x-1 hover:shadow-none transition-all`}
+              className={`flex items-center gap-3 px-6 py-3 border-2 border-black font-black text-black uppercase whitespace-nowrap select-none flex-shrink-0 brutal-shadow-sm ${bgColors[i % bgColors.length]} hover:-translate-y-1 hover:translate-x-1 hover:shadow-none transition-all`}
             >
               <span className="w-3 h-3 bg-black border-2 border-white" />
               {uni}

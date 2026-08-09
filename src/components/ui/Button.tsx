@@ -26,7 +26,7 @@ export function Button({
   type = 'button',
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center font-bold rounded-none border-4 border-black brutal-shadow brutal-hover cursor-pointer select-none relative overflow-hidden transition-all duration-200 uppercase tracking-widest';
+    'inline-flex items-center justify-center font-bold rounded-lg border-2 border-black brutal-shadow brutal-hover cursor-pointer select-none relative overflow-hidden transition-all duration-200 uppercase tracking-widest';
 
   const variants: Record<string, string> = {
     primary: 'bg-accent-yellow text-black',

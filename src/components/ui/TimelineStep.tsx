@@ -28,7 +28,7 @@ export function TimelineStep({ number, title, description, index, isLast }: Time
       {/* Number box */}
       <motion.div
         whileHover={{ scale: 1.1 }}
-        className="w-16 h-16 bg-accent-pink text-black border-4 border-black brutal-shadow flex items-center justify-center text-xl font-black mb-6 relative z-10"
+        className="w-16 h-16 bg-accent-pink text-black rounded-xl border-2 border-black brutal-shadow flex items-center justify-center text-xl font-black mb-6 relative z-10"
       >
         {number}
       </motion.div>

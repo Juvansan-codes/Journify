@@ -19,7 +19,7 @@ export function Login() {
     await new Promise(resolve => setTimeout(resolve, 800));
     
     setIsSubmitting(false);
-    navigate('/');
+    navigate('/dashboard');
   };
 
   const handleGoogleLogin = async () => {
@@ -27,13 +27,13 @@ export function Login() {
     // Simulating Google OAuth redirect
     await new Promise(resolve => setTimeout(resolve, 800));
     setIsSubmitting(false);
-    navigate('/');
+    navigate('/dashboard');
   };
 
   return (
     <AuthLayout title="Welcome Back" subtitle="CYBERSECURITY PORTAL">
       {errorMsg && (
-        <div className="mb-4 bg-accent-pink border-4 border-black p-3 text-black font-black uppercase text-sm">
+        <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
           {errorMsg}
         </div>
       )}
@@ -47,7 +47,7 @@ export function Login() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white border-4 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
             placeholder="you@example.com"
           />
         </div>
@@ -61,7 +61,7 @@ export function Login() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white border-4 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
             placeholder="••••••••"
           />
         </div>
@@ -75,7 +75,7 @@ export function Login() {
 
       <div className="my-6 relative flex items-center justify-center">
         <div className="absolute inset-x-0 h-1 bg-black"></div>
-        <span className="relative bg-white px-4 text-sm font-black uppercase border-4 border-black">
+        <span className="relative bg-white px-4 text-sm font-black uppercase border-2 border-black">
           Or
         </span>
       </div>

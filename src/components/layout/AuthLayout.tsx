@@ -28,7 +28,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
         transition={{ duration: 0.4 }}
         className="w-full max-w-md z-10 px-4"
       >
-        <div className="bg-white p-8 border-4 border-black brutal-shadow relative">
+        <div className="bg-white p-8 rounded-xl border-2 border-black brutal-shadow relative">
           {/* Close Button / Accent decoration */}
           <Link 
             to="/"

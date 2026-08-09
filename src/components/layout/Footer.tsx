@@ -43,7 +43,7 @@ export function Footer() {
           {/* Brand & WhatsApp */}
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <div className="p-1 border-4 border-white" style={{ backgroundColor: '#FFE500' }}>
+              <div className="p-1 border-2 border-white" style={{ backgroundColor: '#FFE500' }}>
                 <img
                   src="/images/logo.jpeg"
                   alt="Journify"
@@ -59,7 +59,7 @@ export function Footer() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border-4 border-white bg-accent-pink text-black text-sm font-black uppercase hover:-translate-y-1 hover:translate-x-1 hover:shadow-[4px_4px_0_0_#FFF] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white bg-accent-pink text-black text-sm font-black uppercase hover:-translate-y-1 hover:translate-x-1 hover:shadow-[4px_4px_0_0_#FFF] transition-all"
             >
               <MessageCircle className="w-5 h-5" />
               <span>WhatsApp Us Now</span>

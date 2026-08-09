@@ -20,9 +20,9 @@ export function Hero() {
       <div className="container-wide w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
           {/* Left Column — Text & CTAs */}
-          <div className="lg:col-span-7 bg-white/90 p-4 border-4 border-black brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0 backdrop-blur-sm lg:backdrop-blur-none">
+          <div className="lg:col-span-7 bg-white/90 p-4 rounded-xl border-2 border-black brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0 backdrop-blur-sm lg:backdrop-blur-none">
             <Reveal delay={0.1}>
-              <div className="inline-flex items-center gap-3 px-5 py-2 bg-accent-yellow border-4 border-black brutal-shadow mb-8 uppercase font-black text-black">
+              <div className="inline-flex items-center gap-3 px-5 py-2 bg-accent-yellow rounded-xl border-2 border-black brutal-shadow mb-8 uppercase font-black text-black">
                 <span className="flex h-3 w-3 bg-black" />
                 <span className="text-sm tracking-widest">
                   INDIA'S #1 ACADEMIC & PROJECT PLATFORM
@@ -33,7 +33,7 @@ export function Hero() {
             <div className="heading-display mb-8 text-black">
               <TextReveal text="Your Project." delay={0.2} />
               <br />
-              <span className="bg-accent-pink px-4 inline-block -skew-x-6 border-4 border-black mt-4 brutal-shadow-sm">
+              <span className="bg-accent-pink px-4 inline-block -skew-x-6 border-2 border-black mt-4 brutal-shadow-sm">
                 <TextReveal text="Our Expertise." delay={0.35} />
               </span>
             </div>
@@ -55,7 +55,7 @@ export function Hero() {
                   href="https://wa.me/917904203916"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-8 py-4 text-lg font-black rounded-none bg-accent-cyan text-black transition-all duration-200 border-4 border-black uppercase brutal-shadow brutal-hover"
+                  className="inline-flex items-center gap-3 px-8 py-4 text-lg font-black rounded-md bg-accent-cyan text-black transition-all duration-200 border-2 border-black uppercase brutal-shadow brutal-hover"
                 >
                   <MessageCircle className="w-6 h-6" />
                   <span>Chat on WhatsApp</span>
@@ -66,15 +66,15 @@ export function Hero() {
             {/* Micro feature badges */}
             <Reveal delay={0.8}>
               <div className="mt-14 flex flex-wrap items-center gap-6 text-sm font-black uppercase text-black">
-                <div className="flex items-center gap-3 bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
+                <div className="flex items-center gap-3 bg-white border-2 border-black px-4 py-2 brutal-shadow-sm">
                   <CheckCircle2 className="w-5 h-5 text-accent-pink" />
                   <span>No Advance Payment</span>
                 </div>
-                <div className="flex items-center gap-3 bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
+                <div className="flex items-center gap-3 bg-white border-2 border-black px-4 py-2 brutal-shadow-sm">
                   <ShieldCheck className="w-5 h-5 text-accent-cyan" />
                   <span>Turnitin Safe</span>
                 </div>
-                <div className="flex items-center gap-3 bg-white border-4 border-black px-4 py-2 brutal-shadow-sm">
+                <div className="flex items-center gap-3 bg-white border-2 border-black px-4 py-2 brutal-shadow-sm">
                   <Award className="w-5 h-5 text-accent-yellow" />
                   <span>Full Viva Prep</span>
                 </div>
@@ -85,7 +85,7 @@ export function Hero() {
           {/* Right Column — Floating Visual Card */}
           <div className="lg:col-span-5 relative mt-12 lg:mt-0">
             <FloatingCard intensity={4} delay={0.4} className="relative z-10">
-              <div className="bg-white p-8 border-4 border-black brutal-shadow relative overflow-hidden">
+              <div className="bg-white p-8 rounded-xl border-2 border-black brutal-shadow relative overflow-hidden">
                 {/* Accent block inside card */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent-cyan border-l-4 border-b-4 border-black pointer-events-none" />
 
@@ -103,12 +103,12 @@ export function Hero() {
 
                 {/* Key statistics grid */}
                 <div className="grid grid-cols-2 gap-4 mb-8">
-                  <div className="bg-accent-yellow p-5 border-4 border-black brutal-shadow-sm">
+                  <div className="bg-accent-yellow p-5 rounded-xl border-2 border-black brutal-shadow-sm">
                     <span className="text-xs font-black uppercase text-black block mb-2 tracking-widest">Projects Delivered</span>
                     <span className="text-4xl font-black text-black block mb-1">500+</span>
                     <span className="text-sm font-bold text-black bg-white border-2 border-black px-2 py-1 inline-block uppercase">100% On-Time</span>
                   </div>
-                  <div className="bg-accent-pink p-5 border-4 border-black brutal-shadow-sm">
+                  <div className="bg-accent-pink p-5 rounded-xl border-2 border-black brutal-shadow-sm">
                     <span className="text-xs font-black uppercase text-black block mb-2 tracking-widest">Papers Published</span>
                     <span className="text-4xl font-black text-black block mb-1">200+</span>
                     <span className="text-sm font-bold text-black bg-white border-2 border-black px-2 py-1 inline-block uppercase">IEEE & Scopus</span>
@@ -116,13 +116,13 @@ export function Hero() {
                 </div>
 
                 {/* Animated progress bar card */}
-                <div className="bg-white p-6 border-4 border-black brutal-shadow-sm space-y-6">
+                <div className="bg-white p-6 rounded-xl border-2 border-black brutal-shadow-sm space-y-6">
                   <div className="flex items-center justify-between text-sm font-black uppercase">
                     <span className="text-black">Plagiarism Report</span>
                     <span className="text-black bg-accent-cyan border-2 border-black px-3 py-1">3% (Clean)</span>
                   </div>
 
-                  <div className="w-full h-6 bg-white border-4 border-black overflow-hidden relative">
+                  <div className="w-full h-6 bg-white border-2 border-black overflow-hidden relative">
                     <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 8px)' }} />
                     <motion.div
                       className="h-full bg-accent-yellow border-r-4 border-black relative z-10"
@@ -143,8 +143,8 @@ export function Hero() {
 
             {/* Floating Trust Badge - Bottom Left */}
             <FloatingCard intensity={8} delay={0.8} className="absolute -bottom-8 -left-8 z-20 hidden sm:block">
-              <div className="bg-accent-cyan p-4 border-4 border-black brutal-shadow flex items-center gap-4">
-                <div className="w-12 h-12 bg-white border-4 border-black flex items-center justify-center text-black">
+              <div className="bg-accent-cyan p-4 rounded-xl border-2 border-black brutal-shadow flex items-center gap-4">
+                <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center text-black">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
@@ -156,7 +156,7 @@ export function Hero() {
 
             {/* Floating Badge - Top Right */}
             <FloatingCard intensity={6} delay={1.0} className="absolute -top-6 -right-6 z-20 hidden sm:block">
-              <div className="bg-accent-pink px-6 py-4 border-4 border-black brutal-shadow">
+              <div className="bg-accent-pink px-6 py-4 rounded-xl border-2 border-black brutal-shadow">
                 <span className="text-xs font-black text-black uppercase block tracking-widest mb-1">Response Time</span>
                 <span className="text-2xl font-black text-black uppercase">&lt; 2 Hours</span>
               </div>

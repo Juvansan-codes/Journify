@@ -57,17 +57,17 @@ export function Testimonials() {
       <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#94A3B8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
       <div className="container-wide mb-16 relative z-10">
         <Reveal>
-          <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
+          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-lg border-2 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
             <Sparkles className="w-5 h-5 text-black" />
             <span>STUDENT REVIEWS</span>
           </div>
         </Reveal>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 bg-white p-6 md:p-12 border-4 border-black brutal-shadow">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 bg-white p-6 md:p-12 rounded-xl border-2 border-black brutal-shadow">
           <div className="heading-xl text-black max-w-2xl uppercase">
             <TextReveal text="What Students Say" delay={0.1} />
             <br />
-            <span className="bg-accent-cyan px-4 inline-block border-4 border-black mt-4 brutal-shadow-sm">
+            <span className="bg-accent-cyan px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="After Delivery." delay={0.25} />
             </span>
           </div>
@@ -77,7 +77,7 @@ export function Testimonials() {
               href="https://wa.me/917904203916"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-4 bg-black text-white text-base font-black uppercase border-4 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+              className="inline-flex items-center justify-center w-full md:w-auto gap-3 px-8 py-4 bg-black text-white text-base font-black uppercase rounded-xl border-2 border-black brutal-shadow hover:bg-white hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
             >
               <MessageCircle className="w-6 h-6" />
               <span>Join 500+ Happy Students</span>
@@ -96,7 +96,7 @@ export function Testimonials() {
           {[...testimonials, ...testimonials].map((t, i) => (
             <div
               key={`${t.name}-${i}`}
-              className={`bg-white p-8 w-[340px] sm:w-[420px] flex-shrink-0 border-4 border-black brutal-shadow flex flex-col justify-between`}
+              className={`bg-white p-8 w-[340px] sm:w-[420px] flex-shrink-0 rounded-xl border-2 border-black brutal-shadow flex flex-col justify-between`}
             >
               <div>
                 <div className="flex items-center justify-between mb-6 pb-4 border-b-4 border-black">
@@ -105,7 +105,7 @@ export function Testimonials() {
                       <Star key={idx} className="w-6 h-6 fill-black text-black" />
                     ))}
                   </div>
-                  <div className={`w-12 h-12 ${bgColors[i % bgColors.length]} border-4 border-black flex items-center justify-center brutal-shadow-sm`}>
+                  <div className={`w-12 h-12 ${bgColors[i % bgColors.length]} border-2 border-black flex items-center justify-center brutal-shadow-sm`}>
                     <Quote className="w-6 h-6 text-black" />
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export function Testimonials() {
               </div>
 
               <div className="flex items-center gap-4 pt-4 border-t-4 border-black">
-                <div className={`w-14 h-14 border-4 border-black ${bgColors[(i+1) % bgColors.length]} flex items-center justify-center text-black text-lg font-black brutal-shadow-sm flex-shrink-0`}>
+                <div className={`w-14 h-14 border-2 border-black ${bgColors[(i+1) % bgColors.length]} flex items-center justify-center text-black text-lg font-black brutal-shadow-sm flex-shrink-0`}>
                   {t.initials}
                 </div>
                 <div>

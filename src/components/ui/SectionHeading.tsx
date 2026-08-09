@@ -21,7 +21,7 @@ export function SectionHeading({
     <div className={`max-w-4xl mb-16 md:mb-20 ${alignment} ${className}`}>
       {label && (
         <FadeIn delay={0}>
-          <span className="inline-block font-mono text-sm font-black uppercase tracking-widest text-black border-4 border-black bg-accent-yellow px-4 py-2 brutal-shadow mb-6">
+          <span className="inline-block font-mono text-sm font-black uppercase tracking-widest text-black border-2 border-black bg-accent-yellow px-4 py-2 brutal-shadow mb-6">
             {label}
           </span>
         </FadeIn>
