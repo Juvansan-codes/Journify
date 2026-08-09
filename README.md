@@ -1,32 +1,66 @@
-# React + TypeScript + Vite
+# Journify. — Academic & Project Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+![Journify Preview](./public/images/logo.jpeg)
 
-Currently, two official plugins are available:
+**Journify** is a premier academic services platform designed for engineering students. It provides a striking, high-conversion landing page built with a custom **Neo-Brutalist** design system.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The platform showcases expertise in final year projects, research papers (IEEE & Scopus), and cybersecurity integrations.
 
-## React Compiler
+## 🚀 Live Demo
+*(Insert your Vercel/Netlify link here)*
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🎨 Design System: Neo-Brutalist
+The entire application adheres to a strict Neo-Brutalist aesthetic:
+- **High Contrast**: Pure blacks (`#000000`) against stark whites (`#FFFFFF`).
+- **Vibrant Accents**: Neon Pink (`#FF00E5`), Cyan (`#00E5FF`), and Yellow (`#FFE500`).
+- **Hard Geometry**: Thick 4px borders (`brutal-border`) and sharp drop shadows (`brutal-shadow`) instead of rounded corners.
+- **Typography**: Uppercase, heavy-weight fonts (Plus Jakarta Sans & JetBrains Mono) with extreme tracking.
 
-## Expanding the Oxlint configuration
+## ⚙️ Tech Stack
+- **Framework**: React 19 + TypeScript
+- **Build Tool**: Vite (Lightning fast HMR)
+- **Styling**: Tailwind CSS v4 (with custom `@theme` configuration)
+- **Animations**: Framer Motion & GSAP for scroll and micro-interactions
+- **Routing**: React Router v7
+- **Icons**: Lucide React
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🔒 Cybersecurity & Authentication Module
+The project includes a fully developed frontend authentication flow:
+- **Login & Registration**: Neo-brutalist forms with a dynamic **Real-Time Password Strength Meter**.
+- **Two-Factor Authentication (2FA)**: Dedicated OTP verification interface (`/verify-2fa`) with auto-focus and clipboard paste support.
+- **Anti-Bot Protection**: Custom brutalist CAPTCHA implementation.
+- **Trust Center**: A dedicated "Bank-Grade Security" section on the homepage highlighting End-to-End Encryption, DDoS Protection, and Turnitin Safety.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## 🛠️ Getting Started
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Juvansan-codes/Journify.git
+   cd Journify
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   ```
+
+## 📂 Project Structure
+- `/src/components` - Reusable UI elements (`Button`, `AuthLayout`, etc.)
+- `/src/pages` - Main routing pages (`Home`, `Login`, `Register`, `Verify2FA`)
+- `/src/sections` - Distinct sections of the landing page (`Hero`, `SecurityTrust`, `Stats`, etc.)
+- `/src/animations` - Framer Motion & GSAP animation wrappers (`Reveal`, `Magnetic`)
+
+## 👨‍💻 Developed By
+- **Journify Technologies Team**
