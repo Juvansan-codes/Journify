@@ -84,16 +84,20 @@ export function Verify2FA() {
 
   return (
     <AuthLayout title="Verify Security Code" subtitle="2FA REQUIRED">
-      {errorMsg && (
-        <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
-          {errorMsg}
-        </div>
-      )}
-      {msg && (
-        <div className="mb-4 bg-accent-cyan border-2 border-black p-3 text-black font-black uppercase text-sm">
-          {msg}
-        </div>
-      )}
+      <div role="alert" aria-live="assertive">
+        {errorMsg && (
+          <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
+            {errorMsg}
+          </div>
+        )}
+      </div>
+      <div role="status" aria-live="polite">
+        {msg && (
+          <div className="mb-4 bg-accent-cyan border-2 border-black p-3 text-black font-black uppercase text-sm">
+            {msg}
+          </div>
+        )}
+      </div>
       <div className="text-center mb-8">
         <div className="mx-auto w-16 h-16 bg-accent-cyan rounded-xl border-2 border-black brutal-shadow-sm flex items-center justify-center mb-4">
           <ShieldCheck className="w-8 h-8 text-black" />
@@ -115,7 +119,10 @@ export function Verify2FA() {
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl font-black bg-white border-2 border-black focus:outline-none focus:bg-accent-yellow focus:translate-y-[-4px] focus:shadow-[2px_2px_0_0_#000] transition-all"
+              inputMode="numeric"
+              autoComplete={index === 0 ? 'one-time-code' : 'off'}
+              aria-label={`Security code digit ${index + 1} of 6`}
+              className="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl font-black bg-white border-2 border-black focus:bg-accent-yellow focus:translate-y-[-4px] focus:shadow-[2px_2px_0_0_#000] transition-all"
             />
           ))}
         </div>
@@ -129,6 +136,7 @@ export function Verify2FA() {
         <p className="text-sm font-bold">
           Didn't receive the code?{' '}
           <button
+            type="button"
             onClick={handleResend}
             className="text-black uppercase font-black hover:bg-accent-yellow px-2 py-1 border-2 border-transparent hover:border-black transition-all cursor-pointer"
           >

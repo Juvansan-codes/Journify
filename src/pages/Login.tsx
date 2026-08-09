@@ -32,36 +32,48 @@ export function Login() {
 
   return (
     <AuthLayout title="Welcome Back" subtitle="CYBERSECURITY PORTAL">
-      {errorMsg && (
-        <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
-          {errorMsg}
-        </div>
-      )}
+      <div role="alert" aria-live="assertive">
+        {errorMsg && (
+          <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
+            {errorMsg}
+          </div>
+        )}
+      </div>
       <form onSubmit={handleEmailLogin} className="space-y-5">
         <div>
-          <label className="block text-sm font-black uppercase text-black mb-2 tracking-widest">
+          <label
+            htmlFor="login-email"
+            className="block text-sm font-black uppercase text-black mb-2 tracking-widest"
+          >
             Email Address
           </label>
           <input
+            id="login-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:bg-accent-yellow/10 transition-colors"
             placeholder="you@example.com"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-black uppercase text-black mb-2 tracking-widest">
+          <label
+            htmlFor="login-password"
+            className="block text-sm font-black uppercase text-black mb-2 tracking-widest"
+          >
             Password
           </label>
           <input
+            id="login-password"
             type="password"
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-yellow/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:bg-accent-yellow/10 transition-colors"
             placeholder="••••••••"
           />
         </div>

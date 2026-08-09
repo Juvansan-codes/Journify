@@ -56,55 +56,73 @@ export function Register() {
 
   return (
     <AuthLayout title="Create Account" subtitle="JOIN THE ELITE">
-      {errorMsg && (
-        <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
-          {errorMsg}
-        </div>
-      )}
+      <div role="alert" aria-live="assertive">
+        {errorMsg && (
+          <div className="mb-4 bg-accent-pink border-2 border-black p-3 text-black font-black uppercase text-sm">
+            {errorMsg}
+          </div>
+        )}
+      </div>
       <form onSubmit={handleRegister} className="space-y-5">
         <div>
-          <label className="block text-sm font-black uppercase text-black mb-2 tracking-widest">
+          <label
+            htmlFor="register-name"
+            className="block text-sm font-black uppercase text-black mb-2 tracking-widest"
+          >
             Full Name
           </label>
           <input
+            id="register-name"
             type="text"
+            autoComplete="name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:bg-accent-cyan/10 transition-colors"
             placeholder="John Doe"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-black uppercase text-black mb-2 tracking-widest">
+          <label
+            htmlFor="register-email"
+            className="block text-sm font-black uppercase text-black mb-2 tracking-widest"
+          >
             Email Address
           </label>
           <input
+            id="register-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:bg-accent-cyan/10 transition-colors"
             placeholder="you@example.com"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-black uppercase text-black mb-2 tracking-widest">
+          <label
+            htmlFor="register-password"
+            className="block text-sm font-black uppercase text-black mb-2 tracking-widest"
+          >
             Password
           </label>
           <input
+            id="register-password"
             type="password"
+            autoComplete="new-password"
+            aria-describedby={password.length > 0 ? 'password-strength' : undefined}
             required
             value={password}
             onChange={handlePasswordChange}
-            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:outline-none focus:bg-accent-cyan/10 transition-colors"
+            className="w-full bg-white border-2 border-black p-3 text-black font-bold focus:bg-accent-cyan/10 transition-colors"
             placeholder="••••••••"
           />
           {/* Password Strength Meter */}
           {password.length > 0 && (
-            <div className="mt-3">
+            <div id="password-strength" className="mt-3" aria-live="polite">
               <div className="flex justify-between text-xs font-black uppercase mb-1">
                 <span>Password Strength</span>
                 <span>
@@ -114,7 +132,7 @@ export function Register() {
                   {strength === 4 && 'Strong'}
                 </span>
               </div>
-              <div className="flex gap-1 h-3">
+              <div className="flex gap-1 h-3" aria-hidden="true">
                 <div className={`flex-1 border-2 border-black ${strength >= 1 ? 'bg-accent-pink' : 'bg-gray-200'}`}></div>
                 <div className={`flex-1 border-2 border-black ${strength >= 2 ? 'bg-accent-yellow' : 'bg-gray-200'}`}></div>
                 <div className={`flex-1 border-2 border-black ${strength >= 3 ? 'bg-accent-cyan' : 'bg-gray-200'}`}></div>
@@ -124,22 +142,31 @@ export function Register() {
           )}
         </div>
 
-        {/* Brutalist CAPTCHA */}
-        <div 
-          className="flex items-center gap-4 p-4 bg-gray-50 border-2 border-black cursor-pointer group"
+        {/*
+          Brutalist CAPTCHA. Rendered as a real <button> with role="checkbox"
+          so it is reachable by Tab, togglable with Space/Enter, and announced
+          with its checked state — the previous <div onClick> was invisible to
+          keyboard and screen-reader users, which made registration impossible
+          for them (WCAG 2.1.1, 4.1.2).
+        */}
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={isBotChecked}
           onClick={() => setIsBotChecked(!isBotChecked)}
+          className="w-full text-left flex items-center gap-4 p-4 bg-gray-50 border-2 border-black cursor-pointer group"
         >
-          <div className={`w-8 h-8 border-2 border-black flex items-center justify-center transition-colors ${isBotChecked ? 'bg-green-400' : 'bg-white group-hover:bg-gray-200'}`}>
+          <span className={`w-8 h-8 border-2 border-black flex items-center justify-center transition-colors shrink-0 ${isBotChecked ? 'bg-green-400' : 'bg-white group-hover:bg-gray-200'}`}>
             {isBotChecked && (
-              <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="4" d="M5 13l4 4L19 7"></path>
               </svg>
             )}
-          </div>
+          </span>
           <span className="font-black uppercase text-sm tracking-widest select-none">
             I am human (Anti-Bot)
           </span>
-        </div>
+        </button>
 
         <div className="pt-2">
           <Button type="submit" variant="primary" className="w-full bg-accent-pink">
