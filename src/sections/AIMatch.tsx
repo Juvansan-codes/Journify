@@ -29,9 +29,9 @@ export function AIMatch() {
               </div>
             </Reveal>
 
-            <div className="mb-8 heading-xl text-white uppercase">
+            <h2 className="mb-8 heading-xl text-white uppercase">
               <TextReveal text="AI Job Match" delay={0.1} />
-            </div>
+            </h2>
 
             <Reveal delay={0.3}>
               <p className="text-xl md:text-2xl font-bold text-white border-l-4 border-accent-pink pl-6 mb-10 uppercase">

@@ -44,13 +44,13 @@ export function Projects() {
                 <span>FREQUENTLY ASKED QUESTIONS</span>
               </div>
             </Reveal>
-            <div className="heading-xl text-black uppercase">
+            <h2 className="heading-xl text-black uppercase">
               <TextReveal text="Have Questions?" delay={0.1} />
               <br />
               <span className="bg-accent-yellow px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
                 <TextReveal text="We Have Answers." delay={0.25} />
               </span>
-            </div>
+            </h2>
           </div>
 
           <Reveal delay={0.3}>

@@ -64,13 +64,13 @@ export function Testimonials() {
         </Reveal>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 bg-white p-6 md:p-12 rounded-xl border-2 border-black brutal-shadow">
-          <div className="heading-xl text-black max-w-2xl uppercase">
+          <h2 className="heading-xl text-black max-w-2xl uppercase">
             <TextReveal text="What Students Say" delay={0.1} />
             <br />
             <span className="bg-accent-cyan px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="After Delivery." delay={0.25} />
             </span>
-          </div>
+          </h2>
 
           <Reveal delay={0.3}>
             <a

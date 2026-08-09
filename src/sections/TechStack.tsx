@@ -32,13 +32,13 @@ export function TechStack() {
             </div>
           </Reveal>
           
-          <div className="heading-xl text-black mb-8 uppercase">
+          <h2 className="heading-xl text-black mb-8 uppercase">
             <TextReveal text="Engineering Domains" delay={0.1} />
             <br />
             <span className="bg-accent-yellow px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="We Cover." delay={0.25} />
             </span>
-          </div>
+          </h2>
 
           <Reveal delay={0.4}>
             <p className="text-xl md:text-2xl font-bold text-black border-t-4 border-black pt-6 uppercase">

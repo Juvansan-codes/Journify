@@ -54,13 +54,13 @@ export function WhyJournify() {
             </div>
           </Reveal>
 
-          <div className="heading-xl text-black uppercase">
+          <h2 className="heading-xl text-black uppercase">
             <TextReveal text="Why 500+ Students" delay={0.1} />
             <br />
             <span className="bg-accent-pink px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="Trust Journify." delay={0.25} />
             </span>
-          </div>
+          </h2>
         </div>
 
         {/* Feature Grid */}

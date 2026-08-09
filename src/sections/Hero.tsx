@@ -30,13 +30,18 @@ export function Hero() {
               </div>
             </Reveal>
 
-            <div className="heading-display mb-8 text-black">
+            {/*
+              Promoted from <div> to <h1>: the home page previously had no
+              level-1 heading at all, so screen-reader users landing on the
+              site got no page title in the heading outline (WCAG 1.3.1).
+            */}
+            <h1 className="heading-display mb-8 text-black">
               <TextReveal text="Your Project." delay={0.2} />
               <br />
               <span className="bg-accent-pink px-4 inline-block -skew-x-6 border-2 border-black mt-4 brutal-shadow-sm">
                 <TextReveal text="Our Expertise." delay={0.35} />
               </span>
-            </div>
+            </h1>
 
             <Reveal delay={0.5}>
               <p className="text-xl md:text-2xl font-bold text-black max-w-[600px] mb-10 leading-relaxed border-l-8 border-accent-cyan pl-6 uppercase">

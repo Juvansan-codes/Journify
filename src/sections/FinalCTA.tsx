@@ -16,13 +16,13 @@ export function FinalCTA() {
             </div>
           </Reveal>
 
-          <div className="heading-xl text-black mb-10 uppercase">
+          <h2 className="heading-xl text-black mb-10 uppercase">
             <TextReveal text="Ready to Get Your" delay={0.1} />
             <br />
             <span className="bg-accent-cyan px-4 inline-block border-2 border-black mt-4 brutal-shadow-sm">
               <TextReveal text="Project Done Right?" delay={0.3} />
             </span>
-          </div>
+          </h2>
 
           <Reveal delay={0.5}>
             <p className="text-xl md:text-2xl font-bold text-black max-w-2xl mx-auto mb-12 uppercase border-t-4 border-black pt-8">
