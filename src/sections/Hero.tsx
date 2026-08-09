@@ -7,13 +7,12 @@ import { Button } from '../components/ui/Button';
 
 export function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-white pt-28 pb-20 lg:pt-36 lg:pb-32 border-b-8 border-black">
-      {/* Brutalist Grid pattern overlay */}
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-white pt-28 pb-20 lg:pt-36 lg:pb-32 border-b-[6px] border-black">
       <div
         className="absolute inset-0 opacity-100 pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(#000 2px, transparent 2px), linear-gradient(90deg, #000 2px, transparent 2px)',
+            'linear-gradient(#CBD5E1 1px, transparent 1px), linear-gradient(90deg, #CBD5E1 1px, transparent 1px)',
           backgroundSize: '100px 100px',
         }}
       />
@@ -21,7 +20,7 @@ export function Hero() {
       <div className="container-wide w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
           {/* Left Column — Text & CTAs */}
-          <div className="lg:col-span-7 bg-white/80 p-4 border-4 border-black brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0 backdrop-blur-sm lg:backdrop-blur-none">
+          <div className="lg:col-span-7 bg-white/90 p-4 border-4 border-black brutal-shadow lg:bg-transparent lg:border-none lg:shadow-none lg:p-0 backdrop-blur-sm lg:backdrop-blur-none">
             <Reveal delay={0.1}>
               <div className="inline-flex items-center gap-3 px-5 py-2 bg-accent-yellow border-4 border-black brutal-shadow mb-8 uppercase font-black text-black">
                 <span className="flex h-3 w-3 bg-black" />

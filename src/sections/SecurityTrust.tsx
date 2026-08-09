@@ -31,18 +31,18 @@ export function SecurityTrust() {
   ];
 
   return (
-    <section className="py-20 bg-white border-b-8 border-black relative overflow-hidden">
+    <section className="py-20 bg-white border-b-[6px] border-black relative overflow-hidden">
       {/* Background Pattern */}
       <div
-        className="absolute inset-0 opacity-50 pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000)',
+            'linear-gradient(45deg, #64748B 25%, transparent 25%, transparent 75%, #64748B 75%, #64748B), linear-gradient(45deg, #64748B 25%, transparent 25%, transparent 75%, #64748B 75%, #64748B)',
           backgroundSize: '20px 20px',
           backgroundPosition: '0 0, 10px 10px',
         }}
       />
-      <div className="absolute inset-0 bg-white/90" />
+      <div className="absolute inset-0 bg-white/95" />
 
       <div className="container-narrow relative z-10">
         <SectionHeading

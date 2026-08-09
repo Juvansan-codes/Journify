@@ -53,8 +53,8 @@ export function Testimonials() {
   const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section className="py-28 md:py-36 bg-white border-b-8 border-black relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 2px, transparent 2px)', backgroundSize: '32px 32px' }} />
+    <section className="py-28 md:py-36 bg-white border-b-[6px] border-black relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#94A3B8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
       <div className="container-wide mb-16 relative z-10">
         <Reveal>
           <div className="inline-flex items-center gap-3 px-5 py-2 border-4 border-black bg-accent-pink text-black brutal-shadow-sm mb-8 uppercase font-black tracking-widest text-sm">
@@ -87,7 +87,7 @@ export function Testimonials() {
       </div>
 
       {/* Marquee Container */}
-      <div ref={containerRef} className="relative w-full py-12 border-y-8 border-black bg-accent-yellow">
+      <div ref={containerRef} className="relative w-full py-12 border-y-[6px] border-black bg-accent-yellow">
         <motion.div
           className="flex gap-8 px-10"
           animate={isInView ? { x: [0, -1400] } : {}}

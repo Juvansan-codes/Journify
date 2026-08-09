@@ -34,7 +34,7 @@ export function Projects() {
   const bgColors = ['bg-accent-yellow', 'bg-accent-cyan', 'bg-accent-pink', 'bg-white'];
 
   return (
-    <section id="faq" className="py-28 md:py-36 bg-accent-cyan border-b-8 border-black relative overflow-hidden">
+    <section id="faq" className="py-28 md:py-36 bg-accent-cyan border-b-[6px] border-black relative overflow-hidden">
       <div className="container-wide relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-16 bg-white border-4 border-black brutal-shadow p-6 md:p-12">
           <div className="max-w-3xl">

@@ -43,7 +43,7 @@ export function Footer() {
           {/* Brand & WhatsApp */}
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <div className="bg-accent-yellow p-1 border-4 border-white">
+              <div className="p-1 border-4 border-white" style={{ backgroundColor: '#FFE500' }}>
                 <img
                   src="/images/logo.jpeg"
                   alt="Journify"

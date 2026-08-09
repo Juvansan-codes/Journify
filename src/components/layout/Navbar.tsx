@@ -20,7 +20,7 @@ export function Navbar() {
     <>
       <motion.div
         className="fixed top-0 left-0 right-0 h-2 origin-left z-[60]"
-        style={{ scaleX: progress, background: '#FF00E5' }}
+        style={{ scaleX: progress, background: '#8B5CF6' }}
       />
 
       <motion.header
@@ -35,7 +35,7 @@ export function Navbar() {
           <nav className="flex items-center justify-between">
             {/* Logo */}
             <a href="#home" className="flex items-center gap-3 group">
-              <div className="relative border-4 border-black bg-accent-yellow p-1 brutal-shadow group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
+              <div className="relative border-4 border-black p-1 brutal-shadow group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all" style={{ backgroundColor: '#FFE500' }}>
                 <img
                   src="/images/logo.jpeg"
                   alt="Journify"
